@@ -32,6 +32,8 @@ Load `fetching-marketing-metrics` and `generating-marketing-insights` (its creat
 - **Fatigue** is a pattern on one ad over the same window, never one number: click rate falling, frequency rising, cost per thousand and cost per result rising. Compare the second half of the window with the first, and the last 7 days with the 30. For ads live less than the window, split the days they have been live into halves instead, and compute click rate and cost per click for each half per ad.
 - **Budget capture:** one ad taking more than 60% of its ad set's spend. Check whether its results held up as its share grew. If they fell, the others never got a fair test.
 
+Ads set aside for too little data get no verdict and no adjective (not "looks weak"): say only how much they spent and that they need more time.
+
 ## Answer
 
 Open with the headline: how many ads reviewed, winners, losers, fatigued, and ads capturing budget. Then a table of flagged ads with spend, share of ad-set spend, KPI in each half, frequency, and the action: keep, rotate, pause, or give others budget. Then three observations about what works for this client, each with numbers. Show the images: embed each creative you discuss as a markdown image, `![ad name](url)`, using the URL that `view-creatives` returns, next to what you say about it.

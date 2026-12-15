@@ -18,6 +18,8 @@ Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-mar
 - **Comparisons:** the previous period of the same length, and last year. For last year compare the same weekdays (the date minus 364 days), not the same dates, and print both date ranges.
 - **Conventions from the notes:** which conversion each campaign is judged on, what metric names mean for this team (for example whether CTR means link CTR), targets, and recommendations that are off limits for this client (for example "budgets are fixed, never suggest moving them"). Ask once for what's missing.
 
+**When one channel fails** (rate limited, broken connection, data still loading): retry that call as the error says, then fetch every other channel on its own source and report it. One channel's error never blocks the rest, and a combined source that fails is not a reason to skip the channels inside it.
+
 ## Fetch
 
 - Use the client's aggregated source and blended sources first. A blended source that puts revenue or leads next to spend is how the report gets true cost per result.
