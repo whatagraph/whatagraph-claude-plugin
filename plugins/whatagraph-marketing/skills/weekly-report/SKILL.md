@@ -1,6 +1,6 @@
 ---
 name: weekly-report
-description: 'Weekly or monthly performance summary for a client across every channel: spend, results and efficiency against the previous period and last year, what drove the change, wins, watchouts and next steps, in the same structure every time. Use for "weekly report", "monthly summary", "how did we do last week", "write the client update", "performance recap".'
+description: 'Weekly or monthly performance summary for a client across every channel: spend, results and efficiency against the previous period and last year, what drove the change, wins, watchouts and next steps, in the same structure every time. Use for "weekly report", "monthly summary", "how did we do last week", "write the client update", "performance recap", "how did Google Ads do last month", "how are we doing", "compare our channels".'
 argument-hint: "[client and period, optional]"
 ---
 
@@ -44,5 +44,7 @@ Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-mar
 Keep the same headings every week so the client can compare.
 
 ## Talking to the user
+
+Never write a playbook's hyphenated name anywhere in the answer, even inside a sentence: write "a search terms review", not "a search-terms review".
 
 Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

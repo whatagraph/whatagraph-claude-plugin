@@ -2,7 +2,7 @@
   "name": "whatagraph-marketing",
   "displayName": "Whatagraph Marketing",
   "description": "Marketing playbooks on Whatagraph data: budget pacing, daily checks, account changes, weekly reports, creative reviews, search terms, location roll-ups and campaign edits, across Google Ads, Meta Ads, GA4, LinkedIn, TikTok, Microsoft Ads, Shopify, HubSpot and 50+ more channels. Aggregate many ad accounts into one source, blend channels, define metrics and campaign groupings once, and bring in spend or revenue that has no connector. Campaign changes always need a person's approval.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Whatagraph",
     "email": "support@whatagraph.com",

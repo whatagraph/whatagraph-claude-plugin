@@ -45,7 +45,7 @@ Do the arithmetic in code, not in your head.
 
 ## Answer
 
-Open with one line per client: on track, or the size of the problem in money. Then one table: client, channel or campaign, budget, spent, expected, projected, pacing %, daily spend needed. Then at most three actions, each with the money per day involved. Say which budgets you used and where they came from.
+Open with one line per client: on track, or the size of the problem in money. Then one table: client, channel or campaign, budget, spent, expected, projected, pacing %, daily spend needed. Then at most three actions, each with the money per day involved. Actions follow the notes' limits: when a campaign or a location's budget is fixed or off limits, don't propose changing it, not even a proportional cut across all of them. Say where the overspend sits, what could change without touching those budgets, and who has to decide the rest (for example the franchise owner). Say which budgets you used and where they came from.
 
 Never change budgets from this playbook. If the user wants to act, hand over to `edit-campaigns`.
 
@@ -54,5 +54,7 @@ Never change budgets from this playbook. If the user wants to act, hand over to 
 When run as a scheduled task, ask nothing. Use the saved budgets, report clients without one as "no budget", and lead with "All on track" or "Needs a look (N)".
 
 ## Talking to the user
+
+Never write a playbook's hyphenated name anywhere in the answer, even inside a sentence: write "a search terms review", not "a search-terms review".
 
 Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

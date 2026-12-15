@@ -32,4 +32,6 @@ Suggest three questions this account can answer now, drawn from what is connecte
 
 ## Talking to the user
 
+Never write a playbook's hyphenated name anywhere in the answer, even inside a sentence: write "a search terms review", not "a search-terms review".
+
 Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".
