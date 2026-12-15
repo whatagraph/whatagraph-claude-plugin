@@ -9,7 +9,13 @@
     "url": "https://whatagraph.com"
   },
   "homepage": "https://whatagraph.com",
+  "repository": "https://github.com/whatagraph/whatagraph-claude-plugin",
+  "documentationUrl": "https://whatagraph.com/mcp",
+  "supportUrl": "mailto:support@whatagraph.com",
+  "privacyPolicyUrl": "https://whatagraph.com/privacy-policy",
+  "termsOfServiceUrl": "https://whatagraph.com/terms-and-conditions",
   "license": "MIT",
+  "icon": "assets/icon.png",
   "keywords": [
     "marketing",
     "marketing-analytics",
@@ -25,8 +31,5 @@
     "google-analytics-4",
     "campaign-management",
     "whatagraph"
-  ],
-  "privacyPolicyUrl": "https://whatagraph.com/privacy-policy",
-  "supportUrl": "mailto:support@whatagraph.com",
-  "icon": "assets/icon.png"
+  ]
 }

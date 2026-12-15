@@ -27,6 +27,16 @@ What sets it apart is the data underneath. Whatagraph lets you organize a client
 | `edit-campaigns` | Pause these ads and add these negatives. |
 | `launch-campaign` | Build the spring campaign from this brief. |
 
+## Install
+
+In Claude Code:
+
+```
+/plugin install whatagraph-marketing --marketplace whatagraph/whatagraph-claude-plugin
+```
+
+Then run `/mcp`, choose the Whatagraph server and sign in with your Whatagraph login. In the Claude apps, add the plugin from the directory and connect Whatagraph when asked.
+
 ## Requirements
 
 A Whatagraph account and the Whatagraph connector (`https://mcp.whatagraph.com/mcp`), signed in with your Whatagraph login. Playbooks only see the data your account can see.
@@ -37,6 +47,19 @@ Analysis playbooks read data and never change ad accounts. `edit-campaigns` and 
 
 Keep each client's budgets, targets, naming rules and off-limits recommendations in your notes or project instructions; the playbooks read them from there and ask when something is missing.
 
+## What the plugin runs and sends
+
+- One connection: the Whatagraph MCP server at `https://mcp.whatagraph.com/mcp`, signed in with OAuth. Claude sends it the requests the playbooks make (which sources, metrics and dates to read, and the changes you approve) and receives your Whatagraph data back.
+- No hooks, scripts or local programs. The plugin is the playbooks (text instructions) and the connection.
+- Nothing is sent anywhere else, and no credentials are stored in the plugin.
+- Whatagraph's [privacy policy](https://whatagraph.com/privacy-policy) and [terms](https://whatagraph.com/terms-and-conditions) cover the data the connection reads.
+
+## Troubleshooting
+
+- **"The Whatagraph connector isn't connected":** run `/mcp` (Claude Code) or open the connector settings (Claude apps) and sign in.
+- **A source shows a broken connection:** reconnect it in the Whatagraph app. The playbooks report it rather than treating missing data as zero.
+- **Campaign changes aren't offered:** campaign management is in early access and is enabled per team.
+
 ## Support
 
-support@whatagraph.com
+support@whatagraph.com · [Help center](https://help.whatagraph.com) · [Whatagraph MCP](https://whatagraph.com/mcp)
