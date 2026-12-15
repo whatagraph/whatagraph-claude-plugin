@@ -1,6 +1,6 @@
 ---
 name: location-rollup
-description: 'Performance across many locations, franchisees, stores, markets or brands: totals by region and for the whole business, each location against its own past and the group average, and which ones need attention. Use for "how are our locations doing", "franchise report", "compare markets", "rank our stores", "multi-location", "regional roll-up".'
+description: 'Performance across many locations, franchisees, stores, markets, brands, clients or ad accounts: totals by region and for the whole business, each location against its own past and the group average, and which ones need attention. Use for "how are our locations doing", "franchise report", "compare markets", "rank our stores", "multi-location", "regional roll-up", "compare our accounts", "which client or account needs attention".'
 argument-hint: "[business, region or period, optional]"
 ---
 
