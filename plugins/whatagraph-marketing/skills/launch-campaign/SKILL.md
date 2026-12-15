@@ -7,6 +7,8 @@ description: 'Build a new campaign in a connected ad account from a brief, throu
 
 Build the campaign so a person only has to check it and switch it on. Everything is created paused, so nothing spends until someone enables it.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## 1. The brief
 
 Get these from the user or their notes, and ask once for anything missing:

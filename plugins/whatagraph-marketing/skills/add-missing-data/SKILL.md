@@ -7,6 +7,8 @@ description: 'Bring spend, revenue, leads or plans that live outside the connect
 
 Answers are only as complete as the data behind them. When a client pays for media or earns revenue that no connected channel shows, blended ROAS, cost per customer and pacing are all wrong in the same direction. This playbook gets that data in, in the simplest way that will keep working.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## 1. Pin down what's missing
 
 Ask once, in plain terms:

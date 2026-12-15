@@ -10,6 +10,8 @@ Answer "what looks wrong today?" for: $ARGUMENTS (default: every client). Read o
 
 Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetching.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## Fetch
 
 - Yesterday and the 7 days before it, per client, channel and campaign: spend, impressions, clicks, conversions, conversion value where there is one.

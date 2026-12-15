@@ -8,6 +8,8 @@ argument-hint: "[client or account, optional]"
 
 Answer "will we land on budget?" for: $ARGUMENTS (default: every client with a budget). Read only.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## Inputs
 
 - **Budgets** come from the user's notes or project instructions, or from a connected sheet they point to. Never from memory or an earlier conversation, and never hardcoded. If there are none, ask for them once, per client and channel, and say whether each is monthly or lifetime with flight dates.

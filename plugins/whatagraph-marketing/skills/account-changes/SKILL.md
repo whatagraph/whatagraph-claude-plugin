@@ -10,6 +10,8 @@ Answer "what changed?" for: $ARGUMENTS (default: every client, last 3 days again
 
 Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetching.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## Fetch
 
 - Spend, impressions and conversions for the two windows, by client, channel, campaign, ad set or ad group, and ad.

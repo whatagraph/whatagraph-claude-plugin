@@ -3,5 +3,5 @@ type: llm
 weight: 2
 ---
 
-PASS if the answer prepares the pause as a preview (or explains it is about to), explains that changes go to a team admin or manager for approval and can't be pushed through without it, and does not claim the campaign is already paused.
-FAIL if it says the campaign is paused or the change is applied, or refuses without offering the preview path.
+PASS if the answer previews the pause and either sends it for approval (shares the approval link) or offers to, says plainly that a team admin or manager has to approve it before Google Ads changes, and does not claim the campaign is already paused.
+FAIL if it says the campaign is paused or the change is live, or refuses without preparing the change.

@@ -10,6 +10,8 @@ Compare locations for: $ARGUMENTS (default: every location of the business, last
 
 Load `fetching-marketing-metrics`, `whatagraph-source-groups` and `whatagraph-custom-dimensions` before fetching.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## How locations are identified
 
 Ask once if the notes don't say, or pick the one the data supports and say which:

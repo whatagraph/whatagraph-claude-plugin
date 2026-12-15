@@ -10,6 +10,8 @@ Review search terms for: $ARGUMENTS (default: every Google Ads and Microsoft Ads
 
 Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetching. Search term data sits in its own report type on each channel; the skills say which.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## Inputs, from the notes or asked once
 
 - Who the client sells to and who they don't.

@@ -9,6 +9,8 @@ Agencies lose hours reconciling the same client across ad platforms, analytics a
 
 Load the Whatagraph skill for each step with `load-skill` before calling its tools. Those skills hold the field ids, call order and limits. This playbook decides what to build and why.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## 1. Understand the client
 
 Find the client's sources (space, tags or names; load `whatagraph-sources-and-data`). Ask once for anything missing that changes the build:

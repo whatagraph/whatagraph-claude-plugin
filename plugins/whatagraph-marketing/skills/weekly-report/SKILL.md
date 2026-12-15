@@ -10,6 +10,8 @@ Write a client-ready summary for: $ARGUMENTS (default: last full week, Monday to
 
 Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-marketing-insights` before fetching.
 
+**Which client:** match the client the user names against spaces, the client tag and source names. When more than one client matches (for example "Acme" could be Acme Retail or Acme Labs), list the matches and ask which one before fetching. Never add two clients' numbers together unless the user asks for that.
+
 ## Before writing
 
 - **Period:** state the exact dates. A week is the last full Monday to Sunday unless the notes say the client's week starts another day.
