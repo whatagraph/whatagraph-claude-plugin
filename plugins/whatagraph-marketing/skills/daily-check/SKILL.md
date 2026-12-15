@@ -22,7 +22,7 @@ Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetch
 
 ## Checks, most urgent first
 
-1. **Possible tracking break:** a campaign that normally converts spent for 2 or more days with zero conversions, or the whole account's conversions fell by more than half while spend held. List these first: every other number depends on them.
+1. **Possible tracking break:** a campaign that normally converts spent for 2 or more days with zero conversions, or the whole account's conversions fell by more than half while spend held. A campaign that has spent steadily with zero or almost zero results for a week or more, while similar campaigns convert, counts too: call it a possible tracking break, not "cause unclear", and name what to check (the conversion action, the tag on its booking or thank-you page). List these first: every other number depends on them. For every flagged item, check the source's connection first and say in the answer that it is healthy (or that it is broken, which changes the cause).
 2. **Stopped delivering:** zero impressions yesterday after delivering the day before. Check the connection before blaming the campaign: a broken source returns zeros too.
 3. **Spend moves:** yesterday's spend more than 50% above or below the 7-day daily average, at a level of spend that matters for that client.
 4. **Cost per result outside range:** CPA or ROAS outside the client's target range from the notes, or more than 30% worse than its 7-day average when there's no target.
