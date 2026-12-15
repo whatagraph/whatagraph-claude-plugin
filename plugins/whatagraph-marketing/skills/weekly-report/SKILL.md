@@ -40,3 +40,7 @@ Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-mar
 - Missing data is said first, not filled with zero: a channel with no data, a stale feed, a broken connection.
 
 Keep the same headings every week so the client can compare.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

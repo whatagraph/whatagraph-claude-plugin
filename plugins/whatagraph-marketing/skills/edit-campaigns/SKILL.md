@@ -34,3 +34,7 @@ If a preview is refused after `check_access` passed, read the error before expla
 ## Undo
 
 `manage-ad-campaigns` with `action=undo` and the change's id returns a preview of the reversal, approved the same way. Something that was created can only be undone within 24 hours while it's still paused and empty. A removal can't be undone, so say that before previewing one.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

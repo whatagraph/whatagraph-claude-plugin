@@ -43,3 +43,7 @@ Hand over a short checklist with the campaign's name:
 - Nothing is enabled yet. Enabling is its own change, approved like the others.
 
 Offer, in plain words, to watch the first days (using `daily-check` and `account-changes`).
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

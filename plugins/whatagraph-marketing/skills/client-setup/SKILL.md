@@ -51,3 +51,7 @@ Tell the user what was built, by name, and what it answers: "Acme, all paid medi
 - Every build step waits for the user's OK. Show what will be created first.
 - Edit what exists instead of deleting and rebuilding. A rebuild changes ids and detaches everything that used the old one.
 - Don't invent field names, ids or conversions. Read them from the source.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

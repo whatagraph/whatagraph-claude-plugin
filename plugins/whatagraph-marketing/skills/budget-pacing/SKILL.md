@@ -50,3 +50,7 @@ Never change budgets from this playbook. If the user wants to act, hand over to 
 ## Scheduled runs
 
 When run as a scheduled task, ask nothing. Use the saved budgets, report clients without one as "no budget", and lead with "All on track" or "Needs a look (N)".
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

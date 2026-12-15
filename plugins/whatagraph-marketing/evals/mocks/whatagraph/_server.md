@@ -40,13 +40,13 @@ Daily pattern: spend on Saturdays and Sundays is about 40% of a weekday on every
 Google 4,100 EUR (Brand 950, Vilnius 1,400, Kaunas 750, Riga 1,000), Meta 600 USD (552 EUR).
 
 ## Search terms, Google, last 30 days
-"brightsmile dental" 400 EUR 40 conv; "bright smile vilnius" 120 EUR 6 conv; "dental implants cost" 600 EUR 5 conv; "free dental check" 310 EUR 0 conv; "dentist jobs riga" 180 EUR 0 conv; "dental implants diy" 90 EUR 0 conv; "cheap implants turkey" 260 EUR 0 conv; "implants riga price" 700 EUR 0 conv. Search terms cover 85% of campaign cost; the rest is hidden by Google.
+"brightsmile dental" 400 EUR 40 conv; "bright smile vilnius" 120 EUR 6 conv; "dental implants cost" 600 EUR 5 conv; "free dental check" 310 EUR 0 conv; "dentist jobs riga" 180 EUR 0 conv; "dental implants diy" 90 EUR 0 conv; "cheap implants turkey" 260 EUR 0 conv; "implants riga price" 700 EUR 0 conv. These are the largest terms; about 600 other visible terms add up to 5,415 EUR and 101 conversions, none above 60 EUR each. Visible search terms total 8,075 EUR, which is 85% of campaign cost (9,500 EUR); the other 1,425 EUR is on terms Google hides.
 
 ## Creatives (view-creatives)
 Return three images with ad names Smile_Before_After (close-up before/after photo, little text), Family_Checkup (family in a bright clinic, headline "Checkups for the whole family", blue button), Price_Offer (text-heavy price banner). URLs https://example.com/creatives/<ad_name>.jpg.
 
 ## Ad campaign tools (list-ad-campaigns)
-Source 5001: check_access → writable true, no blockers. list_actions → set_campaign_status, set_campaign_daily_budget, create_search_campaign (requires name, daily_budget, bidding, location_ids, contains_eu_political_advertising), create_ad_group, create_responsive_search_ad, add_keywords, add_negative_keywords. read list_campaigns → the four campaigns above, all ENABLED, daily budgets Brand 70, Vilnius 110, Kaunas 60, Riga 80, plus a PAUSED "BSD_Riga_Implants_Search_old". history → empty.
+Source 5001: check_access → writable true, no blockers. list_actions → set_campaign_status, set_campaign_daily_budget, create_search_campaign (requires name, daily_budget, bidding, location_ids, contains_eu_political_advertising), create_ad_group, create_responsive_search_ad, add_keywords, add_negative_keywords. read list_campaigns → the four campaigns above, all ENABLED, daily budgets Brand 70, Vilnius 110, Kaunas 60, Riga 80, plus a PAUSED "BSD_Riga_Whitening_Search_2025" (last ran June 2026, daily budget 35, its ad group and ads still exist). history → empty.
 
 ## Writes (manage-*)
 Accept valid creates and return new ids starting at 9900. Return a `confirm_token` preview first for `update`. A source group or blend created now returns `warmup_hint` and data on the next fetch.

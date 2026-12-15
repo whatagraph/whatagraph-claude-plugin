@@ -51,6 +51,11 @@ Tell the user how it will stay current and who updates it. For sheets and pushed
 
 ## Ground rules
 
+- In the plan, name exactly which sources the new total adds up (for example "Brightsmile all paid" plus radio) and ask the user to confirm that list.
 - Creating a source, a connection or a blend waits for the user's OK.
 - Never type figures from a file or message into Whatagraph by hand; load them from the file or source so they can be traced.
 - Building a connection from a tool's API is in early access. If it isn't available on the account, say so and use a sheet or pushed rows instead.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

@@ -29,3 +29,7 @@ Suggest three questions this account can answer now, drawn from what is connecte
 - Use names, not ids, when talking to the user.
 - Don't fetch performance data here unless the user asks; this is a map.
 - Keep it to one screen: a short table per section, no long prose.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

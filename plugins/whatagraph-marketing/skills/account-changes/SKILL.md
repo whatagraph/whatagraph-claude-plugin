@@ -33,3 +33,7 @@ Roll ads up to their ad set or campaign when a whole campaign moved, so one chan
 Open with a tally: accounts read, and how many new, stopped and shifted. Then a table per client, biggest spend at stake first: level, name, change type, earlier spend, current spend, change in money and %. End with anything unexpected: a campaign that stopped mid-flight, a new campaign spending fast, spend moving between channels.
 
 Use names, not ids. If change history from Whatagraph's campaign tools is available for the account, say which of these changes were made through Whatagraph and by whom.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

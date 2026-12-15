@@ -32,3 +32,7 @@ First compare total search term spend with campaign spend. The gap is spend on t
 Lead with the answer in one or two sentences: money on non-converting terms, the top recurring words, and whether anything should be excluded. Then up to three tables: negatives to add (term or phrase, match type, campaign or list, spend, reason), keywords to add, and conflicts. Leave out a table that would be empty and say "none" in one line instead. When nothing needs excluding, say so and keep the answer short. Never propose a brand or product term as a negative.
 
 Recommend only. To add the negatives or keywords, hand over to `edit-campaigns`.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

@@ -37,3 +37,7 @@ If neither exists yet, offer to build it, in plain words (the build follows `cli
 4. Mark locations with small budgets as noisy rather than ranking them.
 
 Follow the notes on what may be recommended. Many franchise clients fix budgets per location, so recommendations are then about creative, targeting and landing pages, not moving money.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

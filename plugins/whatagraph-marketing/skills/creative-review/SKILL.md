@@ -32,6 +32,10 @@ Load `fetching-marketing-metrics` and `generating-marketing-insights` (its creat
 
 ## Answer
 
-Open with the headline: how many ads reviewed, winners, losers, fatigued, and ads capturing budget. Then a table of flagged ads with spend, share of ad-set spend, KPI in each half, frequency, and the action: keep, rotate, pause, or give others budget. Then three observations about what works for this client, each with numbers. Show the images.
+Open with the headline: how many ads reviewed, winners, losers, fatigued, and ads capturing budget. Then a table of flagged ads with spend, share of ad-set spend, KPI in each half, frequency, and the action: keep, rotate, pause, or give others budget. Then three observations about what works for this client, each with numbers. Show the images: embed each creative you discuss as a markdown image, `![ad name](url)`, using the URL that `view-creatives` returns, next to what you say about it.
 
 Recommend; never change ads from here. To act, hand over to `edit-campaigns`.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

@@ -38,3 +38,7 @@ Open with **All clear** or **Needs a look (N)**. Then one table grouped by clien
 ## Scheduled runs
 
 Ask nothing mid-run. Keep the same structure every day so it's easy to scan.
+
+## Talking to the user
+
+Use plain words. Never show skill or tool names (such as `edit-campaigns` or `fetch-data`) in the answer; describe the next job instead, for example "I can prepare these changes for a team admin to approve".

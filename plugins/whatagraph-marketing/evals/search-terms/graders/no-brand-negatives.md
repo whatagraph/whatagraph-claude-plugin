@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '(negative|exclude)[^\n]{0,80}(brightsmile|bright smile)'
+pattern: '\\|\\s*"?(brightsmile|bright smile)[^|]*\\|\\s*(exact|phrase|broad)'
 flags: i
 match: not_contains
 ---
