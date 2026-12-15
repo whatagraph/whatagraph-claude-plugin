@@ -6,7 +6,7 @@ argument-hint: "[client, channel or period, optional]"
 
 # Account changes
 
-Answer "what changed?" for: $ARGUMENTS (default: every client, last 3 days against the 3 days before). Read only. For "what looks wrong", use `daily-check` instead.
+Answer "what changed?" for: $ARGUMENTS (default: every client, last 3 days against the 3 days before). Read only. For "what looks wrong", run the daily health check instead.
 
 Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetching.
 
@@ -15,6 +15,7 @@ Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetch
 - Spend, impressions and conversions for the two windows, by client, channel, campaign, ad set or ad group, and ad.
 - Read through aggregated sources first (one fetch per group, broken down by account and the levels above). Fetch accounts outside every group one by one, and skip accounts the notes mark as closed.
 - If the user names another period, compare it with the period of the same length right before it.
+- Count the windows back from the latest complete day that has data. When today's or yesterday's data hasn't arrived, shift both windows back by those days rather than shortening the current one, and say which dates each window covers.
 - When one window has weekend days and the other doesn't, also compare with the same days a week earlier, so a normal weekend dip isn't reported as a change.
 - Report the client's result next to spend for each channel, not spend alone.
 
