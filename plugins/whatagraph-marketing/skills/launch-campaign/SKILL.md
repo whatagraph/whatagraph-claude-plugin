@@ -20,7 +20,7 @@ Get these from the user or their notes, and ask once for anything missing:
 ## 2. Check before building
 
 - `list-ad-campaigns` with `action=check_access`, then `action=list_actions` for what this channel can create and its inputs. Some channels allow only a few creations per account per day; plan within that.
-- Check the copy against the channel's character limits and write the copy before anything is built. Show it to the user.
+- Draft the copy yourself in the same reply as any questions, unless the user supplied it. Don't ask permission to draft and don't wait for the other answers first: open questions about reuse, budget or declarations never hold the draft back. For Google search that is 10 to 15 headlines of at most 30 characters, 4 descriptions of at most 90, two display paths of at most 15, and a starting keyword list, each with its character count. Write in the languages the location needs, or the brief's language if you can't tell, and say which you assumed.
 - For search campaigns, check the keywords against the account's existing negatives and other campaigns so the new campaign doesn't block or compete with them.
 - Look for an existing campaign, paused or enabled, on the same theme or keywords. Reusing or re-enabling it is often better than building a duplicate; offer that choice.
 - Budgets go in the account currency. When the brief's currency differs, say so and ask for the amount in the account currency, or state the rate you used.
@@ -42,7 +42,7 @@ Hand over a short checklist with the campaign's name:
 - Names follow the convention.
 - Nothing is enabled yet. Enabling is its own change, approved like the others.
 
-Offer, in plain words, to watch the first days (using `daily-check` and `account-changes`).
+Offer, in plain words, to watch the first days: daily delivery and cost checks, and a look at what changed in the account.
 
 ## Talking to the user
 
