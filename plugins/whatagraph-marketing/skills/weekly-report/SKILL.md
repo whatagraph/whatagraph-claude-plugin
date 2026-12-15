@@ -1,0 +1,42 @@
+---
+name: weekly-report
+description: 'Weekly or monthly performance summary for a client across every channel: spend, results and efficiency against the previous period and last year, what drove the change, wins, watchouts and next steps, in the same structure every time. Use for "weekly report", "monthly summary", "how did we do last week", "write the client update", "performance recap".'
+argument-hint: "[client and period, optional]"
+---
+
+# Weekly report
+
+Write a client-ready summary for: $ARGUMENTS (default: last full week, Monday to Sunday, in the client's time zone).
+
+Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-marketing-insights` before fetching.
+
+## Before writing
+
+- **Period:** state the exact dates. A week is the last full Monday to Sunday unless the notes say the client's week starts another day.
+- **Comparisons:** the previous period of the same length, and last year. For last year compare the same weekdays (the date minus 364 days), not the same dates, and print both date ranges.
+- **Conventions from the notes:** which conversion each campaign is judged on, what metric names mean for this team (for example whether CTR means link CTR), targets, and recommendations that are off limits for this client (for example "budgets are fixed, never suggest moving them"). Ask once for what's missing.
+
+## Fetch
+
+- Use the client's aggregated source and blended sources first. A blended source that puts revenue or leads next to spend is how the report gets true cost per result.
+- Use saved metric definitions (ROAS, CPA, CPL) when they exist, so the report matches what the client sees elsewhere. If you compute a ratio yourself, compute it from summed totals, never as an average of daily or per-channel ratios.
+- Per channel: spend, impressions, clicks, results, cost per result, revenue and ROAS where there is revenue.
+
+**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). A universal "total conversions" can read Google's All conversions, which counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
+
+## Structure
+
+1. **Summary:** three lines. The headline number, the main reason, the one thing to do.
+2. **Channels:** a table per channel with this period, previous period, change, and last year.
+3. **Wins:** what beat target or improved, with the numbers.
+4. **Watchouts:** what got worse, with the size of the change in money or results.
+5. **Next steps:** two to four actions, each tied to a finding above and within the client's rules.
+
+## Check before sending
+
+- Every number traces to a fetched row. No figure from memory.
+- Each cost per result names its conversion, and is divided only by results of that conversion.
+- Channel totals add up to the client total within rounding.
+- Missing data is said first, not filled with zero: a channel with no data, a stale feed, a broken connection.
+
+Keep the same headings every week so the client can compare.

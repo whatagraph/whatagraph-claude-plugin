@@ -1,0 +1,52 @@
+---
+name: budget-pacing
+description: 'Budget pacing across clients, channels and campaigns: spend to date against plan, projected month-end or flight-end spend, and the daily spend needed to land on budget. Works with monthly budgets and lifetime budgets with flight dates. Use for "budget pacing", "are we on track with spend", "will we overspend", "underspending", "how much can we spend per day".'
+argument-hint: "[client or account, optional]"
+---
+
+# Budget pacing
+
+Answer "will we land on budget?" for: $ARGUMENTS (default: every client with a budget). Read only.
+
+## Inputs
+
+- **Budgets** come from the user's notes or project instructions, or from a connected sheet they point to. Never from memory or an earlier conversation, and never hardcoded. If there are none, ask for them once, per client and channel, and say whether each is monthly or lifetime with flight dates.
+- **Time zone** of each client, since "today" decides how many days have passed.
+- **Off-pace bands**, default 90% to 110% of expected spend. The user can set others per client.
+
+## Get the spend
+
+Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetching.
+
+- Read through aggregated sources first: one fetch over a client's source group, broken down by channel and campaign, covers every account in it. Fetch accounts one by one only when they sit outside every group.
+- Convert to the budget's currency if accounts bill in different currencies. Say when you did.
+- Use spend to yesterday, in the client's time zone. Today's spend is partial.
+
+**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). A universal "total conversions" can read Google's All conversions, which counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
+
+## The maths
+
+Do the arithmetic in code, not in your head.
+
+- Days elapsed and days in period (month, or flight start to end).
+- Expected spend to date = budget × days elapsed / days in period.
+- Pacing = spend to date / expected spend.
+- Projected spend = spend to date / days elapsed × days in period.
+- Daily spend needed = (budget − spend to date) / days left. Compare it with the average daily spend of the last 7 days and state the change in money per day.
+
+## Flags
+
+- **Over:** pacing above the upper band, or projected to hit the budget before the period ends.
+- **Under:** pacing below the lower band.
+- **Stalled:** a campaign with budget left that spent under half its usual daily spend yesterday, or nothing. Check whether the account's connection is broken before calling it a delivery problem.
+- Note platform behaviour where it explains a spike: Google Ads can spend up to twice the daily budget on a day, and Meta can go over a daily budget on some days, both balanced over time.
+
+## Answer
+
+Open with one line per client: on track, or the size of the problem in money. Then one table: client, channel or campaign, budget, spent, expected, projected, pacing %, daily spend needed. Then at most three actions, each with the money per day involved. Say which budgets you used and where they came from.
+
+Never change budgets from this playbook. If the user wants to act, hand over to `edit-campaigns`.
+
+## Scheduled runs
+
+When run as a scheduled task, ask nothing. Use the saved budgets, report clients without one as "no budget", and lead with "All on track" or "Needs a look (N)".

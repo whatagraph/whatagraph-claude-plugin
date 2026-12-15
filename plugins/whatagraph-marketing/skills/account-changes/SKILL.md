@@ -1,0 +1,35 @@
+---
+name: account-changes
+description: 'What changed in the ad accounts: campaigns, ad sets, ad groups and ads that started, stopped or moved spend sharply, by client, ranked by how much spend is at stake. Use for "what changed in our campaigns", "what did the team launch or pause", "new campaigns this week", "spend shifts", "change log".'
+argument-hint: "[client, channel or period, optional]"
+---
+
+# Account changes
+
+Answer "what changed?" for: $ARGUMENTS (default: every client, last 3 days against the 3 days before). Read only. For "what looks wrong", use `daily-check` instead.
+
+Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetching.
+
+## Fetch
+
+- Spend, impressions and conversions for the two windows, by client, channel, campaign, ad set or ad group, and ad.
+- Read through aggregated sources first (one fetch per group, broken down by account and the levels above). Fetch accounts outside every group one by one, and skip accounts the notes mark as closed.
+- If the user names another period, compare it with the period of the same length right before it.
+- When one window has weekend days and the other doesn't, also compare with the same days a week earlier, so a normal weekend dip isn't reported as a change.
+- Report the client's result next to spend for each channel, not spend alone.
+
+**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). A universal "total conversions" can read Google's All conversions, which counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
+
+## Classify
+
+- **New:** no spend in the earlier window, spend now.
+- **Stopped:** spend in the earlier window, none now. Check that the source's connection is fine first; a broken connection looks like a stop.
+- **Shift:** spend up or down by more than 30%, and by an amount that matters for that client.
+
+Roll ads up to their ad set or campaign when a whole campaign moved, so one change isn't listed twenty times.
+
+## Answer
+
+Open with a tally: accounts read, and how many new, stopped and shifted. Then a table per client, biggest spend at stake first: level, name, change type, earlier spend, current spend, change in money and %. End with anything unexpected: a campaign that stopped mid-flight, a new campaign spending fast, spend moving between channels.
+
+Use names, not ids. If change history from Whatagraph's campaign tools is available for the account, say which of these changes were made through Whatagraph and by whom.

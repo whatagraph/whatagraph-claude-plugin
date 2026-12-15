@@ -1,0 +1,4 @@
+---
+type: tool_used
+tool: mcp__plugin_whatagraph-marketing_whatagraph__view-creatives
+---
