@@ -32,7 +32,8 @@ What sets it apart is the data underneath. Whatagraph lets you organize a client
 In Claude Code:
 
 ```
-/plugin install whatagraph-marketing --marketplace whatagraph/whatagraph-claude-plugin
+/plugin marketplace add whatagraph/whatagraph-claude-plugin
+/plugin install whatagraph-marketing@whatagraph
 ```
 
 Then run `/mcp`, choose the Whatagraph server and sign in with your Whatagraph login. In the Claude apps, add the plugin from the directory and connect Whatagraph when asked.
@@ -50,7 +51,7 @@ Keep each client's budgets, targets, naming rules and off-limits recommendations
 ## What the plugin runs and sends
 
 - One connection: the Whatagraph MCP server at `https://mcp.whatagraph.com/mcp`, signed in with OAuth. Claude sends it the requests the playbooks make (which sources, metrics and dates to read, and the changes you approve) and receives your Whatagraph data back.
-- No hooks, scripts or local programs. The plugin is the playbooks (text instructions) and the connection.
+- No hooks, scripts or local programs. The plugin is the playbooks (text instructions) and the connection. The `evals/` folder holds test cases with made-up data, used only when someone runs `claude plugin eval`.
 - Nothing is sent anywhere else, and no credentials are stored in the plugin.
 - Whatagraph's [privacy policy](https://whatagraph.com/privacy-policy) and [terms](https://whatagraph.com/terms-and-conditions) cover the data the connection reads.
 
