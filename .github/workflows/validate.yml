@@ -1,0 +1,24 @@
+name: Validate plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate --strict .
+      - run: claude plugin validate --strict ./plugins/whatagraph-marketing
+      - name: Check for stray files
+        run: |
+          if find . -name .DS_Store -not -path './.git/*' | grep -q .; then echo "Remove .DS_Store files"; exit 1; fi
+      - name: No customer names in skills
+        run: |
+          if grep -rniE 'whatagraph b\.v\.|baltic servers|nomad pack|62above' plugins/whatagraph-marketing/skills plugins/whatagraph-marketing/agents; then exit 1; fi

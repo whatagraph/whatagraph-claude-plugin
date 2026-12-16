@@ -23,7 +23,7 @@ Load `fetching-marketing-metrics` and `generating-marketing-insights` (its creat
 - Look at the actual images with `view-creatives` using the source directly, with an image dimension and the ad name. Never judge a creative from its name or copy alone, and show each creative you discuss to the user as an image.
 - Treat ads with the same creative under different names or ids as one when the notes or the image make that clear.
 
-**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). A universal "total conversions" can read Google's All conversions, which counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
+**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). The universal "Total Conversions" reads a different field on each channel: on Meta it reads custom conversions, not leads or purchases, and on LinkedIn post-click website conversions, not Lead Gen Form leads. On Google, All conversions counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
 
 ## Judge
 

@@ -26,7 +26,7 @@ Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-mar
 - Use saved metric definitions (ROAS, CPA, CPL) when they exist, so the report matches what the client sees elsewhere. If you compute a ratio yourself, compute it from summed totals, never as an average of daily or per-channel ratios.
 - Per channel: spend, impressions, clicks, results, cost per result, revenue and ROAS where there is revenue.
 
-**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). A universal "total conversions" can read Google's All conversions, which counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
+**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). The universal "Total Conversions" reads a different field on each channel: on Meta it reads custom conversions, not leads or purchases, and on LinkedIn post-click website conversions, not Lead Gen Form leads. On Google, All conversions counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
 
 ## Structure
 
@@ -44,6 +44,10 @@ Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-mar
 - Missing data is said first, not filled with zero: a channel with no data, a stale feed, a broken connection.
 
 Keep the same headings every week so the client can compare.
+
+## After the answer
+
+Except on scheduled runs, offer at most one next step in one line, the one that fits: a live Whatagraph report of this answer that keeps itself up to date, or running it on a schedule inside Whatagraph. Don't build or schedule anything without a yes.
 
 ## Talking to the user
 

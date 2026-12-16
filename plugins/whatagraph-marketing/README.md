@@ -26,6 +26,13 @@ What sets it apart is the data underneath. Whatagraph lets you organize a client
 | `add-missing-data` | Our offline and influencer spend isn't in here. |
 | `edit-campaigns` | Pause these ads and add these negatives. |
 | `launch-campaign` | Build the spring campaign from this brief. |
+| `tracking-check` | Can we trust these conversion numbers? |
+| `live-report` | Turn this into a live dashboard I can share with the client. |
+| `schedule-in-whatagraph` | Run this check every weekday morning in Whatagraph. |
+
+**Managing several clients?** Ask "how are all my clients doing?" The `portfolio-check` agent sweeps every client's ad accounts in one pass and returns one table with the accounts that need attention first. It only reads data.
+
+**Platform know-how.** `google-ads`, `meta-ads`, `google-analytics`, `linkedin-ads`, `tiktok-ads`, `microsoft-ads` and `search-console` hold the field knowledge for each platform: which report type answers which question, which field carries leads or purchases (Meta's and LinkedIn's "Total Conversions" don't), attribution windows, impression share, and the usual traps. The other playbooks use them; you can also ask a platform question directly.
 
 ## Install
 
@@ -37,14 +44,14 @@ A Whatagraph account and the Whatagraph connector (`https://mcp.whatagraph.com/m
 
 ## Safety
 
-Analysis playbooks read data and never change ad accounts. `edit-campaigns` and `launch-campaign` preview every change, and a team admin or manager approves it in the browser before anything is sent. Changes are logged and can be undone. New campaigns are created paused. Campaign management and connections built from a tool's API are in early access.
+Analysis playbooks and the portfolio agent read data and never change ad accounts. `live-report` creates a report in Whatagraph only after you agree its format and place, and makes a public share link only when you ask. `schedule-in-whatagraph` creates a schedule on a Whatagraph IQ agent only after you agree the prompt and time; scheduled runs are read-only. `edit-campaigns` and `launch-campaign` preview every change, and a team admin or manager approves it in the browser before anything is sent. Changes are logged and can be undone. New campaigns are created paused. Campaign management and connections built from a tool's API are in early access.
 
 Keep each client's budgets, targets, naming rules and off-limits recommendations in your notes or project instructions; the playbooks read them from there and ask when something is missing.
 
 ## What the plugin runs and sends
 
 - One connection: the Whatagraph MCP server at `https://mcp.whatagraph.com/mcp`, signed in with OAuth. Claude sends it the requests the playbooks make (which sources, metrics and dates to read, and the changes you approve) and receives your Whatagraph data back.
-- No hooks, scripts or local programs. The plugin is the playbooks (text instructions) and the connection. The `evals/` folder holds test cases with made-up data for checking the playbooks; Claude does not read it during normal use.
+- No hooks, scripts or local programs. The plugin is the playbooks and one agent (text instructions) and the connection. The `evals/` folder holds test cases with made-up data for checking the playbooks; Claude does not read it during normal use.
 - Nothing is sent anywhere else, and no credentials are stored in the plugin.
 - Whatagraph's [privacy policy](https://whatagraph.com/privacy-policy) and [terms](https://whatagraph.com/terms-and-conditions) cover the data the connection reads.
 

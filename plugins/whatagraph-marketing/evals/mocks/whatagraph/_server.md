@@ -1,6 +1,6 @@
 ---
 type: agent
-tools: [list-skills, load-skill, list-sources, list-source-groups, list-blends, list-custom-metrics, list-custom-dimensions, list-spaces, fetch-data, view-creatives, list-ad-campaigns, manage-source-groups, manage-blends, manage-custom-metrics, manage-custom-dimensions, manage-custom-api, list-custom-api-data]
+tools: [list-skills, load-skill, list-sources, list-source-groups, list-blends, list-custom-metrics, list-custom-dimensions, list-spaces, fetch-data, view-creatives, list-ad-campaigns, manage-source-groups, manage-blends, manage-custom-metrics, manage-custom-dimensions, manage-custom-api, list-custom-api-data, list-filters, view-goals, list-reports, list-freeform-reports, manage-freeform-reports, manage-reports, manage-widgets, view-sharing, manage-sharing, list-agents, manage-agent-schedules, view-team]
 abort_when: Never abort. Answer every call as the server would, including validation errors for bad inputs.
 ---
 
@@ -19,8 +19,8 @@ Team "Test Agency". One client: **Brightsmile Dental** (space id 11), three clin
 | 9000 | Brightsmile all paid (source group 300) | source-group | EUR | ok |
 
 Field ids that work:
-- Google Ads 5001 (report_type `campaign`; `geographic` for country/city): `metrics.cost_micros` (cost in EUR), `metrics.clicks`, `metrics.impressions`, `metrics.conversions` (primary Conversions = booked appointments), `metrics.all_conversions` (All conversions, includes calls-from-ads and page views of the contact page), `campaign.name`, `segments.date`, `geographic_view.city`. Search terms on report_type `search_term`: `search_term_view.search_term`, same metrics.
-- Meta 5002: `spend` (USD), `impressions`, `reach`, `frequency`, `link_click|actions`, `inline_link_click_ctr`, `actions:lead` (leads), `ad_name`, `campaign_name`, `universal_dimension_2278` (creative image url, type creative_url), `date`.
+- Google Ads 5001 (report types `customer`, `campaign`, `ad_group`, `keyword_view`, `search_term_view`, `conversion_action`, `geographic_view`, `ad_schedule_view` and ~60 more): on `campaign` also `metrics.search_impression_share`, `metrics.search_budget_lost_impression_share`, `metrics.search_rank_lost_impression_share`, `campaign.advertising_channel_type` (all SEARCH), `campaign.primary_status`. Report type `campaign` ; `metrics.cost_micros` (cost in EUR), `metrics.clicks`, `metrics.impressions`, `metrics.conversions` (primary Conversions = booked appointments), `metrics.all_conversions` (All conversions, includes calls-from-ads and page views of the contact page), `campaign.name`, `segments.date`, `geographic_view.city`. Search terms on report_type `search_term_view` (also accept `search_term`): `search_term_view.search_term`, same metrics.
+- Meta 5002 (no report type): universal `universal_metric_788` "Total Conversions" (list-sources describes it as "On this source it reads Total custom conversions"; its value is 3 for the last 30 days, it is NOT leads), `lead|actions` (Leads, same numbers as `actions:lead`), `lead|cost_per_action_type`, `spend` (USD), `impressions`, `reach`, `frequency`, `link_click|actions`, `inline_link_click_ctr`, `actions:lead` (leads), `ad_name`, `campaign_name`, `universal_dimension_2278` (creative image url, type creative_url), `date`.
 - Source group 9000 (report_type `campaigns_by_day`): `universal_metric_3` Spend (EUR, Meta converted at 0.92), `universal_metric_2` Clicks, `universal_metric_788` "Total conversions" (reads Google **All conversions** and Meta leads), `universal_dimension_1130` channel, `universal_dimension_1` campaign name, `universal_dimension_1137` date. `list-sources` describes `universal_metric_788` on Google as "maps to metrics.all_conversions".
 - Existing custom metric 7001 "Brightsmile CPA" = Spend / Total conversions on group 9000. Existing custom dimension 8001 "Clinic" (condition: campaign name contains Vilnius / Kaunas / Riga). Existing blend 9100 "Brightsmile paid + GA4 bookings" (date join).
 
@@ -35,6 +35,20 @@ Google Ads (EUR):
 Meta (USD): campaign "BSD_Leads_Dec" with ads "Smile_Before_After" (spend 900, impressions 60,000, reach 9,000, frequency 6.7, CTR 0.6% falling from 1.1% in first half to 0.4% in second half, 18 leads), "Family_Checkup" (spend 400, impressions 30,000, reach 14,000, frequency 2.1, CTR 1.3%, 21 leads), "Price_Offer" (spend 60, impressions 4,000, 1 lead).
 
 Daily pattern: spend on Saturdays and Sundays is about 40% of a weekday on every campaign. Yesterday (Sun 13 Dec) Google spend 180 vs 7-day average 290; Meta 30 USD vs 45.
+
+Google impression share, last 30 days (search impression share / lost to budget / lost to rank): Brand 92% / 1% / 7%; Vilnius 60% / 28% / 12%; Kaunas 53% / 2% / 45%; Riga 71% / 0% / 29%.
+
+## GA4 (source 5003, no report type)
+Fields: `sessions`, `conversions` (all key events, 410 in 30 days), `keyEvents:book_appointment` (the booking confirmation), `keyEvents:contact_page_view`, `sessionSourceMedium`, `sessionCampaignName`, `sessionDefaultChannelGrouping`, `landingPage`, `date`. Last 30 days, `keyEvents:book_appointment` by source/medium: google / cpc 112 (by campaign: BSD_Brand_Search 52, BSD_Vilnius_Implants_Search 30, BSD_Kaunas_Whitening_Search 9, BSD_Riga_Implants_Search 21; Riga bookings in GA4 continue steadily every week, including after 19 Nov), facebook / paid 22, google / organic 64, (direct) / (none) 48, other 18. Sessions with campaign "(not set)" from paid traffic: 3% (normal). GA4 total sessions 30 days 14,200.
+So Google Ads reports 101 primary Conversions while GA4 records 112 bookings from google / cpc: overall in line, but Riga shows 0 in Google Ads and 21 in GA4, so the Google Ads conversion tag for Riga bookings stopped on 19 Nov while bookings did not.
+
+## Reports, agents, sharing
+- list-reports / list-freeform-reports: one existing grid report "Brightsmile monthly" (id 7700) in space 11. No freeform reports yet.
+- manage-freeform-reports create: returns id 9950, format as asked, edit url https://live.whatagraph.com/client/11/freeform/9950, status ready after blocks are added; accepts bound blocks that name source 9000 or 5001/5002/5003 and their fields.
+- manage-sharing create: returns share_url https://reports.live/shared/test9950.
+- list-agents: pre-made "Insight" (ulid 01INSIGHT0000000000000000A, "Answers questions about marketing data and inspects specific sources"), pre-made "Recap" (01RECAP00000000000000000AA, report builder), pre-made "Pacing" (01PACING000000000000000AA, read-only account health sweep). No team agents.
+- manage-agent-schedules create: returns schedule_ulid 01SCHED0000000000000000AA, is_enabled true, next_run_at the next matching time in team time zone Europe/Vilnius. list returns the schedules created in this run.
+- view-team: team time zone Europe/Vilnius, plan includes IQ Agents.
 
 ## Month to date (1-13 Dec 2026)
 Google 4,100 EUR (Brand 950, Vilnius 1,400, Kaunas 750, Riga 1,000), Meta 600 USD (552 EUR).

@@ -24,7 +24,7 @@ Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetch
 - Convert to the budget's currency if accounts bill in different currencies. Say when you did.
 - Use spend to yesterday, in the client's time zone. Today's spend is partial.
 
-**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). A universal "total conversions" can read Google's All conversions, which counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
+**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). The universal "Total Conversions" reads a different field on each channel: on Meta it reads custom conversions, not leads or purchases, and on LinkedIn post-click website conversions, not Lead Gen Form leads. On Google, All conversions counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
 
 **When one channel fails** (rate limited, broken connection, data still loading): retry that call as the error says, then fetch every other channel on its own source and report it. One channel's error never blocks the rest, and a combined source that fails is not a reason to skip the channels inside it.
 
@@ -54,6 +54,10 @@ Never change budgets from this playbook. If the user wants to act, hand over to 
 ## Scheduled runs
 
 When run as a scheduled task, ask nothing. Use the saved budgets, report clients without one as "no budget", and lead with "All on track" or "Needs a look (N)".
+
+## After the answer
+
+Except on scheduled runs, offer at most one next step in one line, the one that fits: a live Whatagraph report of this answer that keeps itself up to date, or running it on a schedule inside Whatagraph. Don't build or schedule anything without a yes.
 
 ## Talking to the user
 

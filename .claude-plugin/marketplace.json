@@ -12,8 +12,8 @@
       "name": "whatagraph-marketing",
       "displayName": "Whatagraph Marketing",
       "source": "./plugins/whatagraph-marketing",
-      "description": "Marketing playbooks on your Whatagraph data: budget pacing, daily checks, weekly reports, account changes, creative and search-term reviews, location roll-ups and approved campaign edits across Google Ads, Meta, GA4 and 50+ more channels.",
-      "version": "0.1.4",
+      "description": "Marketing playbooks on your Whatagraph data: daily checks, pacing, weekly reports, tracking checks, a sweep across every client, live shareable reports, scheduled checks and approved campaign edits for Google Ads, Meta, GA4, LinkedIn, TikTok and more.",
+      "version": "0.2.0",
       "author": {
         "name": "Whatagraph",
         "email": "support@whatagraph.com"

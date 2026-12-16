@@ -22,7 +22,7 @@ Load `exploring-account-data` and `whatagraph-sources-and-data` with `load-skill
 
 ## Close with three questions
 
-Suggest three questions this account can answer now, drawn from what is connected, for example pacing if there are budgets in the notes, a daily check if there are ad accounts, a weekly report for the biggest client.
+Suggest three questions this account can answer now, drawn from what is connected, for example pacing if there are budgets in the notes, a daily check if there are ad accounts, a weekly report for the biggest client. Add one line on what else works here: any answer can become a live Whatagraph report with a share link, a check can run on a schedule inside Whatagraph, a tracking check says whether the conversion numbers can be trusted, and with several clients "how are all my clients doing?" sweeps every account at once.
 
 ## Ground rules
 

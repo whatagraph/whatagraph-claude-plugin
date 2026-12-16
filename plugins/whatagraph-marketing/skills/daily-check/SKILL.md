@@ -18,7 +18,7 @@ Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetch
 - Read through each client's aggregated source first (one fetch, broken down by channel and campaign). Fetch only the accounts outside every group one by one.
 - Use each client's time zone for "yesterday".
 
-**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). A universal "total conversions" can read Google's All conversions, which counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
+**The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). The universal "Total Conversions" reads a different field on each channel: on Meta it reads custom conversions, not leads or purchases, and on LinkedIn post-click website conversions, not Lead Gen Form leads. On Google, All conversions counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
 
 **When one channel fails** (rate limited, broken connection, data still loading): retry that call as the error says, then fetch every other channel on its own source and report it. One channel's error never blocks the rest, and a combined source that fails is not a reason to skip the channels inside it.
 
@@ -42,6 +42,10 @@ Open with **All clear** or **Needs a look (N)**. Then one table grouped by clien
 ## Scheduled runs
 
 Ask nothing mid-run. Keep the same structure every day so it's easy to scan.
+
+## After the answer
+
+Except on scheduled runs, offer at most one next step in one line, the one that fits: a live Whatagraph report of this answer that keeps itself up to date, or running it on a schedule inside Whatagraph. Don't build or schedule anything without a yes.
 
 ## Talking to the user
 
