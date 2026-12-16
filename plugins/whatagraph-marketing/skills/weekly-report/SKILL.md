@@ -16,6 +16,7 @@ Load `fetching-marketing-metrics`, `cross-channel-analytics` and `generating-mar
 
 - **Period:** state the exact dates. A week is the last full Monday to Sunday unless the notes say the client's week starts another day.
 - **Comparisons:** the previous period of the same length, and last year. For last year compare the same weekdays (the date minus 364 days), not the same dates, and print both date ranges.
+- **Currency:** report in the client's reporting currency. When an account bills in another currency, convert it with the rate Whatagraph already uses (a source group's or the team's currency conversion) and name the rate once. Leave it unconverted, labelled, only when no rate exists in Whatagraph. Never add two currencies together unconverted.
 - **Conventions from the notes:** which conversion each campaign is judged on, what metric names mean for this team (for example whether CTR means link CTR), targets, and recommendations that are off limits for this client (for example "budgets are fixed, never suggest moving them"). Ask once for what's missing.
 
 **When one channel fails** (rate limited, broken connection, data still loading): retry that call as the error says, then fetch every other channel on its own source and report it. One channel's error never blocks the rest, and a combined source that fails is not a reason to skip the channels inside it.

@@ -21,7 +21,7 @@ Answer "will we land on budget?" for: $ARGUMENTS (default: every client with a b
 Load `fetching-marketing-metrics` and `whatagraph-sources-and-data` before fetching.
 
 - Read through aggregated sources first: one fetch over a client's source group, broken down by channel and campaign, covers every account in it. Fetch accounts one by one only when they sit outside every group.
-- Convert to the budget's currency if accounts bill in different currencies. Say when you did.
+- Convert to the budget's currency if accounts bill in different currencies, with the rate Whatagraph already uses (a source group's or the team's currency conversion), and name the rate. Leave an amount unconverted, labelled, only when no rate exists.
 - Use spend to yesterday, in the client's time zone. Today's spend is partial.
 
 **The client's result:** use the result the notes name (demo requests, purchases, clicks to the site). Before calling a number by that name, check which field it reads on each channel (`list-sources` shows the metric's description). The universal "Total Conversions" reads a different field on each channel: on Meta it reads custom conversions, not leads or purchases, and on LinkedIn post-click website conversions, not Lead Gen Form leads. On Google, All conversions counts every action, not just the primary Conversions. When they differ, use the channel's own field and say which one you used.
