@@ -29,14 +29,7 @@ What sets it apart is the data underneath. Whatagraph lets you organize a client
 
 ## Install
 
-In Claude Code:
-
-```
-/plugin marketplace add whatagraph/whatagraph-claude-plugin
-/plugin install whatagraph-marketing@whatagraph
-```
-
-Then run `/mcp`, choose the Whatagraph server and sign in with your Whatagraph login. In the Claude apps, add the plugin from the directory and connect Whatagraph when asked.
+In the Claude apps, open the plugin directory, add **Whatagraph Marketing**, and connect Whatagraph when asked. In Claude Code, run `/plugin`, find Whatagraph Marketing in the directory and install it. Then run `/mcp`, choose the Whatagraph server and sign in with your Whatagraph login.
 
 ## Requirements
 
