@@ -48,6 +48,26 @@ Analysis playbooks and the portfolio agent read data and never change ad account
 
 Keep each client's budgets, targets, naming rules and off-limits recommendations in your notes or project instructions; the playbooks read them from there and ask when something is missing.
 
+## What the Whatagraph connection's tools can do
+
+The plugin connects to Whatagraph's MCP server. Its tools can do what the signed-in person can do in the Whatagraph app, limited by their role and the team's plan. Besides reading data, the server's tools can:
+
+- **Create and change** reports, dashboards, widgets, spaces, sources, source groups, blends, custom metrics and dimensions, goals, filters, themes, templates, IQ agents and agent schedules.
+- **Delete** reports, dashboards, widgets, tabs, spaces, sources, source groups, blends, custom metrics and dimensions, goals, filters, templates, themes, snapshots, share links, report automations, agents and custom roles, and disconnect integrations.
+- **Publish** public share links to reports, dashboards and documents.
+- **Send** reports by email on a schedule (report automations), and email a read-only report link to one person.
+- **Change access:** invite team members, change their roles, and create or assign custom roles.
+- **Change ad accounts:** pause or enable campaigns, change budgets, add keywords and negative keywords, and create campaigns on connected ad platforms. These changes are previewed first and sent to the ad platform only after a team admin or manager approves them in the browser; they are logged and can be undone.
+
+What the playbooks in this plugin use:
+
+- The analysis playbooks, the platform playbooks and the portfolio agent only read.
+- `client-setup` and `add-missing-data` create sources, source groups, blends and fields only after you agree.
+- `live-report` creates a report only after you agree its format and place, and publishes a share link only when you ask.
+- `schedule-in-whatagraph` creates a schedule on an IQ agent only after you agree the prompt and time.
+- `edit-campaigns` and `launch-campaign` change ad accounts only through the approval step above.
+- No playbook deletes anything, sends email, or changes members or roles. If you ask for one of those directly, Claude can use the server's tools for it, and Claude asks for your permission before each tool call unless you have allowed that tool.
+
 ## What the plugin runs and sends
 
 - One connection: the Whatagraph MCP server at `https://mcp.whatagraph.com/mcp`, signed in with OAuth. Claude sends it the requests the playbooks make (which sources, metrics and dates to read, and the changes you approve) and receives your Whatagraph data back.
