@@ -23,12 +23,19 @@ Ask in one message, with your suggestion for each, and wait:
 2. **Where it lives.** The client's space. If the client has none, say so and suggest one, or use the team's main space if the user prefers.
 3. **What goes on it.** List the sections in one short line each, taken from the analysis: headline numbers, the trend, the breakdown, the flags. Keep the same date range logic (for example "last 7 days vs the 7 before", not fixed dates) so it stays current.
 
+When the user mentions sharing, add one line in the same message: a share link is public to anyone who has it, it's made only when they ask, and it can have a password.
+
+When the user has already agreed all three (or said "go ahead" with enough detail to fill them), don't ask again: build it.
+
 ## Build it
 
-Load the server's playbooks with `load-skill` before the first write: `whatagraph-freeform-reports` for a dashboard, client report or slides, and `whatagraph-sharing` for links. For the familiar grid of widgets the team already uses, load `whatagraph-reports` and `whatagraph-widgets` instead. They hold the tool calls and field rules; follow them.
+Build it as a freeform report (`manage-freeform-reports`) in the agreed format: dashboard, A4 client report or 16:9 slides. Load `whatagraph-freeform-reports` with `load-skill` before the first write, and `whatagraph-sharing` before a link. Use the classic grid report (`whatagraph-reports` and `whatagraph-widgets`) when the user asks for one like their existing reports, or when the freeform tools or playbook aren't available on the team (`load-skill` says the playbook is not found, or `manage-freeform-reports` is missing); say in one line that you built a classic report and why.
+
+For totals across channels, use the client's source group or blend. If there is none, show the channels side by side, and offer to create a source group as a separate step (ask first). Don't build cross-channel totals from formula rows that add up separate sources. The server playbooks hold the tool calls and field rules; follow them.
 
 - Bind every number to its source and field so it refreshes. Use the aggregated source or blend you read the analysis from, so the report and your answer agree. Never type a fetched number into the page as fixed text, except a written summary that says which period it describes.
 - Use the field the analysis used for the client's result (the same conversion, the same currency). A report that shows a different number from your answer is worse than no report.
+- If a combined source or saved metric reads the wrong field (for example All conversions instead of primary Conversions), don't stop and don't change the shared setup: build those blocks from each channel's own source and field instead, say why in one line, and offer to fix the shared setup as a separate step.
 - Title it after its audience and purpose, for example "Acme Retail: paid media weekly".
 - Check it after building: open it with the playbook's check step, compare two or three headline numbers with your analysis, and fix any block that doesn't draw.
 

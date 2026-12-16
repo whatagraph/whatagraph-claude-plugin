@@ -33,4 +33,4 @@ Ignore accounts with under 1,000 impressions in the week. Treat moves based on f
 3. For the top flagged accounts (at most 10), one line each: likely cause and next step.
 4. **Not read:** accounts that failed, and why. An expired login is fixed by reconnecting the account in the Whatagraph app.
 
-Use plain words, no tool or skill names, and no ids unless asked.
+Use plain words, no tool or skill names, and no ids unless asked. Never write a playbook's hyphenated name, even inside a sentence: write "a search terms review", not "a search-terms review".

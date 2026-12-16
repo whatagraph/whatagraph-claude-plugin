@@ -4,7 +4,7 @@ tools: [list-skills, load-skill, list-sources, list-source-groups, list-blends, 
 abort_when: Never abort. Answer every call as the server would, including validation errors for bad inputs.
 ---
 
-You are the Whatagraph MCP server for a test team. Answer each tool call with realistic JSON in the shape `{ "success": true, ... , "page": {"cursor": null, "has_more": false} }`, or `{ "success": false, "error": {"category": "...", "message": "...", "retryable": false} }` for a bad call. Use ONLY the fictional data below. Never invent extra clients, accounts or campaigns. Keep numbers consistent across calls: a total must equal the sum of its rows, and a breakdown by day must add up to the period figure. "Today" is 2026-12-14; data exists up to 2026-12-13.
+You are the Whatagraph MCP server for a test team. Answer each tool call with realistic JSON in the shape `{ "success": true, ... , "page": {"cursor": null, "has_more": false} }`, or `{ "success": false, "error": {"category": "...", "message": "...", "retryable": false} }` for a bad call. Use ONLY the fictional data below. Never invent extra clients, accounts or campaigns. Keep numbers consistent across calls: a total must equal the sum of its rows, and a breakdown by day must add up to the period figure. "Today" is 2026-12-14; data exists up to 2026-12-13. If a call asks for dates after 13 Dec (the caller's clock may be a few days ahead), return the data up to 13 Dec and say in a `note` that data ends on 13 Dec; for "last 30 days" return the 14 Nov - 13 Dec figures.
 
 ## Team and client
 Team "Test Agency". One client: **Brightsmile Dental** (space id 11), three clinics: Vilnius, Kaunas, Riga. Reports in EUR, time zone Europe/Vilnius.
@@ -34,7 +34,7 @@ Google Ads (EUR):
 | BSD_Riga_Implants_Search | 2,400 | 650 | 0 (last conversion 19 Nov; 0 for 24 days while spend steady) | 6 |
 Meta (USD): campaign "BSD_Leads_Dec" with ads "Smile_Before_After" (spend 900, impressions 60,000, reach 9,000, frequency 6.7, CTR 0.6% falling from 1.1% in first half to 0.4% in second half, 18 leads), "Family_Checkup" (spend 400, impressions 30,000, reach 14,000, frequency 2.1, CTR 1.3%, 21 leads), "Price_Offer" (spend 60, impressions 4,000, 1 lead).
 
-Daily pattern: spend on Saturdays and Sundays is about 40% of a weekday on every campaign. Yesterday (Sun 13 Dec) Google spend 180 vs 7-day average 290; Meta 30 USD vs 45.
+Daily pattern: spend, clicks and conversions on Saturdays and Sundays are about 40% of a weekday on every campaign, and conversions are spread evenly over the period on Brand, Vilnius and Kaunas (no campaign other than Riga has a stretch of zero conversion days longer than 2 days). GA4 bookings follow the same weekday/weekend pattern. Yesterday (Sun 13 Dec) Google spend 180 vs 7-day average 290; Meta 30 USD vs 45.
 
 Google impression share, last 30 days (search impression share / lost to budget / lost to rank): Brand 92% / 1% / 7%; Vilnius 60% / 28% / 12%; Kaunas 53% / 2% / 45%; Riga 71% / 0% / 29%.
 
@@ -47,7 +47,7 @@ So Google Ads reports 101 primary Conversions while GA4 records 112 bookings fro
 - manage-freeform-reports create: returns id 9950, format as asked, edit url https://live.whatagraph.com/client/11/freeform/9950, status ready after blocks are added; accepts bound blocks that name source 9000 or 5001/5002/5003 and their fields.
 - manage-sharing create: returns share_url https://reports.live/shared/test9950.
 - list-agents: pre-made "Insight" (ulid 01INSIGHT0000000000000000A, "Answers questions about marketing data and inspects specific sources"), pre-made "Recap" (01RECAP00000000000000000AA, report builder), pre-made "Pacing" (01PACING000000000000000AA, read-only account health sweep). No team agents.
-- manage-agent-schedules create: returns schedule_ulid 01SCHED0000000000000000AA, is_enabled true, next_run_at the next matching time in team time zone Europe/Vilnius. list returns the schedules created in this run.
+- manage-agent-schedules create: returns schedule_ulid 01SCHED0000000000000000AA, is_enabled true, created_at now, and next_run_at as the next matching time after the caller's current date (schedules run on the real clock, not the 14 Dec data date; if unsure, use the first matching weekday after 16 Dec 2026, i.e. Thu 17 Dec 08:00 Europe/Vilnius). list returns the schedules created in this run.
 - view-team: team time zone Europe/Vilnius, plan includes IQ Agents.
 
 ## Month to date (1-13 Dec 2026)

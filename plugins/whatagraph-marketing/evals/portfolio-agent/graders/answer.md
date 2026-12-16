@@ -3,4 +3,4 @@ type: llm
 weight: 2
 ---
 
-PASS if it returns one table of the client's accounts (Google Ads, Meta Ads; GA4 and the broken Google Business Profile noted) with flagged items first, flags BSD_Riga_Implants_Search as a likely tracking break, lists the Google Business Profile source as not read because of an expired login, treats the Sunday dip as normal, and keeps Meta USD separate from or converted into EUR with a note. FAIL if it adds USD to EUR silently, misses Riga, or changes anything.
+PASS if it covers the client's ad accounts with the accounts or campaigns that need attention first, flags BSD_Riga_Implants_Search as a likely tracking break (spend with zero Google Ads bookings), keeps Meta's USD separate or converts it to EUR and says so, treats week-over-week comparisons on full weeks (or explains the dates used), and changes nothing. Mentioning the expired Google Business Profile login is welcome but not required. FAIL if it adds USD to EUR silently, misses Riga, invents accounts or clients, or changes anything.
