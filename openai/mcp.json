@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "whatagraph": {
+      "type": "streamable-http",
+      "url": "https://mcp.whatagraph.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://live.whatagraph.com/oauth/authorize",
+            "tokenUrl": "https://mcp.whatagraph.com/oauth/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://mcp.whatagraph.com/oauth/register"
+            },
+            "baseScopes": [
+              "mcp:use"
+            ],
+            "resource": "https://mcp.whatagraph.com/mcp"
+          }
+        }
+      }
+    }
+  }
+}
