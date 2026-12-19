@@ -8,15 +8,21 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationServerBase": "https://mcp.whatagraph.com",
             "authorizationUrl": "https://live.whatagraph.com/oauth/authorize",
             "tokenUrl": "https://mcp.whatagraph.com/oauth/token",
             "registrationUrl": "https://mcp.whatagraph.com/oauth/register",
             "client": {
               "mode": "dcr"
             },
-            "baseScopes": [
+            "baseScopes": [],
+            "defaultScopes": [
               "mcp:use"
             ],
+            "scopesSupported": [
+              "mcp:use"
+            ],
+            "oidcEnabled": false,
             "resource": "https://mcp.whatagraph.com/mcp"
           }
         }
