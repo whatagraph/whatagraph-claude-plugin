@@ -4,7 +4,9 @@ and the Claude plugin's skills: the Whatagraph MCP server plus the playbooks as 
 format Google's agent tools and the Gemini agent partner catalog use.
 
 Output: dist/agent-plugin/whatagraph/ and dist/whatagraph-agent-plugin-<version>.zip, with
-plugin.json at the root of the zip.
+plugin.json at the root of the zip. Also dist/gemini-enterprise-skills/, one zip per skill with
+SKILL.md at its root, for a custom MCP connector in the Gemini Enterprise Agent Console, which takes
+at most five skills.
 
 Checks the package against the parts of the spec a reviewer would trip on: the closed plugin.json
 and mcp.json schemas, the plugin and skill names, skill front matter limited to the Agent Skills
@@ -40,6 +42,8 @@ SKILL_FIELDS = {"name", "description", "license", "compatibility", "metadata", "
 NAME = re.compile(r"^(?!.*(--|\.\.))[a-z0-9](?:[a-z0-9.-]{0,62}[a-z0-9])?$")
 SKILL_NAME = re.compile(r"^(?!.*--)[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 MAX_DESCRIPTION = 1024
+# The skills attached to a Gemini Enterprise custom MCP connector: at most five, one zip each.
+GEMINI_ENTERPRISE_SKILLS = ["get-started", "daily-check", "budget-pacing", "weekly-report", "creative-review"]
 
 
 def fail(message: str) -> None:
@@ -127,8 +131,23 @@ def main() -> None:
 			if file.is_file() and file.name != ".DS_Store":
 				zipped.write(file, str(file.relative_to(OUT)))
 
+	connector_skills = DIST / "gemini-enterprise-skills"
+	if connector_skills.exists():
+		shutil.rmtree(connector_skills)
+	connector_skills.mkdir()
+	if len(GEMINI_ENTERPRISE_SKILLS) > 5:
+		fail("a Gemini Enterprise connector takes at most five skills")
+	for name in GEMINI_ENTERPRISE_SKILLS:
+		skill = OUT / "skills" / name
+		if not (skill / "SKILL.md").is_file():
+			fail(f"Gemini Enterprise skill {name} is not in the package")
+		with zipfile.ZipFile(connector_skills / f"whatagraph-{name}.zip", "w", zipfile.ZIP_DEFLATED) as zipped:
+			for file in sorted(skill.rglob("*")):
+				if file.is_file() and file.name != ".DS_Store":
+					zipped.write(file, str(file.relative_to(skill)))
+
 	skills = len(list((OUT / "skills").glob("*/SKILL.md")))
-	print(f"{OUT}\n{archive}\n{skills} skills, version {version}")
+	print(f"{OUT}\n{archive}\n{connector_skills}\n{skills} skills, version {version}")
 
 
 if __name__ == "__main__":
