@@ -10,6 +10,7 @@
             "type": "oauth",
             "authorizationUrl": "https://live.whatagraph.com/oauth/authorize",
             "tokenUrl": "https://mcp.whatagraph.com/oauth/token",
+            "registrationUrl": "https://mcp.whatagraph.com/oauth/register",
             "client": {
               "mode": "dcr"
             },
