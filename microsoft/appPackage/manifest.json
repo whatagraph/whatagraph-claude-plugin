@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.25",
+  "version": "1.0.0",
+  "id": "ffc16e3c-14b3-47ac-aa42-49dd5ae89149",
+  "developer": {
+    "name": "Whatagraph",
+    "websiteUrl": "https://whatagraph.com/mcp",
+    "privacyUrl": "https://whatagraph.com/privacy-policy",
+    "termsOfUseUrl": "https://whatagraph.com/terms-and-conditions"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Whatagraph",
+    "full": "Whatagraph for Microsoft 365 Copilot"
+  },
+  "description": {
+    "short": "Marketing performance, client reports and ad checks from Whatagraph.",
+    "full": "Ask Copilot about marketing performance across Google Ads, Meta, GA4, LinkedIn, TikTok, Microsoft Ads and 60+ other sources connected to your Whatagraph account. Whatagraph keeps your clients, accounts, blends and metric definitions in one governed place, so the answers match the reports your team already sends.\n\nUse it to run a morning check across every client's ad accounts, follow budget pacing against plan, compare channels week over week, check that conversion tracking still works, write client updates with the numbers and what drove them, and build live reports you can share.\n\nWhatagraph only shows what your own Whatagraph login can see, and changes to campaigns are always previewed first and approved by a team admin in Whatagraph before anything reaches the ad platform.\n\nYou need a Whatagraph account. Sign in with your Whatagraph login the first time Copilot uses it."
+  },
+  "accentColor": "#F53179",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "whatagraphAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [
+    "mcp.whatagraph.com",
+    "live.whatagraph.com"
+  ]
+}
