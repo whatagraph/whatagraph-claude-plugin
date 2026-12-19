@@ -12,7 +12,7 @@ The ZIP lands in `dist/` (not committed). Upload it at platform.openai.com/plugi
 
 ## What the package contains
 
-- `plugin.json`: listing text, icons, onboarding skill, the 5 positive and 3 negative review test cases, the commerce review answer, and release notes.
+- `plugin.json`: the package `name`, which must stay `app-6a0db03032d081918aa53b131d9ee9ff` (the published plugin's package name), listing text, icons, onboarding skill, the 5 positive and 3 negative review test cases, the commerce review answer, and release notes.
 - `mcp.json`: the remote server `https://mcp.whatagraph.com/mcp` with OAuth and dynamic client registration. OpenAI's upload check refuses a `registrationUrl` when `client.mode` is `dcr`, so it is left out; ChatGPT reads it from the server's metadata.
 - `assets/`: the square Whatagraph W used as the logo and composer icon.
 - `skills/`: every Claude plugin skill except the ones listed in `EXCLUDED` in the build script.
