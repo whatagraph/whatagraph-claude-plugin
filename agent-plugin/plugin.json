@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "whatagraph",
+  "displayName": "Whatagraph",
+  "version": "0.2.0",
+  "description": "Marketing playbooks and governed cross-channel data from Whatagraph: daily checks, budget pacing, weekly reports, tracking checks, live reports and approved campaign edits across Google Ads, Meta, GA4, LinkedIn, TikTok and 60+ sources.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Whatagraph",
+    "email": "support@whatagraph.com",
+    "url": "https://whatagraph.com"
+  },
+  "homepage": "https://whatagraph.com/mcp",
+  "repository": "https://github.com/whatagraph/whatagraph-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "marketing-analytics",
+    "advertising",
+    "paid-media",
+    "agency",
+    "client-reporting",
+    "budget-pacing",
+    "cross-channel",
+    "google-ads",
+    "meta-ads",
+    "google-analytics-4",
+    "linkedin-ads",
+    "tiktok-ads",
+    "campaign-management"
+  ],
+  "suggestedPrompts": [
+    "What's connected in my Whatagraph account, and what can you check for me?",
+    "Run a daily check across every client's ad accounts and tell me what needs attention.",
+    "How did Google Ads and Meta do last week compared to the week before?"
+  ]
+}

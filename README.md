@@ -38,6 +38,19 @@ What sets it apart is the data underneath. Whatagraph lets you organize a client
 
 In the Claude apps, open the plugin directory, add **Whatagraph Marketing**, and connect Whatagraph when asked. In Claude Code, open the plugin menu with `/plugin` and add Whatagraph Marketing from the directory. Then open `/mcp`, choose the Whatagraph server and sign in with your Whatagraph login.
 
+## Agent Plugins (Gemini agent, Antigravity, Gemini CLI)
+
+`agent-plugin/` plus `scripts/build-agent-plugin.py` build one package in the
+[Agent Plugins](https://agent-plugins.org/specification) format, laid out like Google's own plugins:
+`plugin.json`, `mcp.json` (Agent Plugins clients), `mcp_config.json` (Antigravity) and
+`gemini-extension.json` (Gemini CLI) all point at `https://mcp.whatagraph.com/mcp`, with the same playbooks
+in `skills/` and the usage rules in `rules/whatagraph.md`.
+
+```bash
+python3 scripts/build-agent-plugin.py      # dist/agent-plugin/whatagraph and dist/whatagraph-agent-plugin-<version>.zip
+agy plugin validate dist/agent-plugin/whatagraph --strict
+```
+
 ## Gemini CLI and Antigravity
 
 The same playbooks ship as a Gemini CLI extension, which Antigravity CLI installs as a plugin. `scripts/build-gemini-extension.py` builds it from this folder into `dist/gemini/whatagraph`, rewriting the few lines that name Claude or ChatGPT; CI fails if a new mention needs a rewrite. The built folder is published to [whatagraph-gemini-extension](https://github.com/whatagraph/whatagraph-gemini-extension):
