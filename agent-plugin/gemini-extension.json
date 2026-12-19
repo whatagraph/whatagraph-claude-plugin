@@ -1,6 +1,6 @@
 {
   "name": "whatagraph",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Marketing playbooks on your Whatagraph data: daily checks, budget pacing, weekly reports, tracking checks, a sweep across every client, live shareable reports, scheduled checks and approved campaign edits for Google Ads, Meta, GA4, LinkedIn, TikTok and 60+ sources.",
   "contextFileName": "rules/whatagraph.md",
   "mcpServers": {

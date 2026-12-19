@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "whatagraph",
   "displayName": "Whatagraph",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Marketing playbooks and governed cross-channel data from Whatagraph: daily checks, budget pacing, weekly reports, tracking checks, live reports and approved campaign edits across Google Ads, Meta, GA4, LinkedIn, TikTok and 60+ sources.",
   "logo": "assets/logo.png",
   "author": {

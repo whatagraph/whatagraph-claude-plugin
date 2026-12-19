@@ -114,6 +114,8 @@ def main() -> None:
 	shutil.copy2(ROOT / "assets" / "whatagraph-mark-512.png", OUT / "assets" / "logo.png")
 	shutil.copytree(SOURCE / "rules", OUT / "rules")
 	shutil.copytree(PLUGIN / "skills", OUT / "skills")
+	# Antigravity and Gemini CLI load subagents from agents/; other Agent Plugins clients skip the folder.
+	shutil.copytree(PLUGIN / "agents", OUT / "agents")
 
 	neutralize(OUT)
 	for file in sorted((OUT / "skills").glob("*/SKILL.md")):
