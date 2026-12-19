@@ -2,3 +2,4 @@
 Thumbs.db
 **/evals/results/
 dist/
+__pycache__/
