@@ -13,7 +13,7 @@ Turn a decision into a change in the ad account, safely. Every change is shown f
 
 1. **Know why.** A change should come from a finding: budget pacing, the daily check, a creative review, a search term review, or the user's own instruction. Restate the reason in one line.
 2. **Check the account accepts changes:** `list-ad-campaigns` with `action=check_access` on the source. If it reports blockers, explain each one. Reconnecting only helps when the blocker says so. Team editors can't change ad accounts; a team admin or manager has to.
-3. **Read the actions this channel offers:** `list-ad-campaigns` with `action=list_actions`. Input names and units differ per channel. Read the target's current state with `action=read` to get the right ids.
+3. **Read what this channel can change:** `list-ad-campaigns` with `action=list_actions` lists each change as an `operation` and a `level` with its fields. The words are the same on every channel: an ad group is also a Meta ad set and a Snapchat ad squad, `status` is `enabled` or `paused`, and budgets and bids are in the account currency. Read the target's current state with `action=list` or `action=get` and its `level` (for example `level=ad_group` with `campaign_id`) to get the right ids.
 4. **Check the client's rules** in the notes: campaigns that must never be touched, budget limits, who approves.
 
 If ad changes aren't enabled for the team, say that campaign management is in early access and offer the change as a list the user can make in the platform.
@@ -22,7 +22,7 @@ If a preview is refused after `check_access` passed, read the error before expla
 
 ## Preview, approve, apply
 
-1. `manage-ad-campaigns` with `action=preview` for each change. Show the user what will change: the object, the current value and the new value. Nothing is sent yet.
+1. `manage-ad-campaigns` with `action=preview` for each change, with its `operation`, `level` and fields, for example `operation=set_daily_budget level=campaign campaign_id=123 daily_budget=40` or `operation=add level=negative_keyword campaign_id=123 keywords=["free"] match_type=PHRASE`. Show the user what will change: the object, the current value and the new value. Nothing is sent yet.
 2. When the user wants to go ahead, call `apply`. From Claude or ChatGPT the change is stored for 24 hours and returns an approval link. Give the user the link: a signed-in team admin or manager approves it in the browser. Don't ask for a typed confirmation instead.
 3. Follow up with `list-ad-campaigns` with `action=history` to confirm it was applied. If the provider didn't confirm, read the target again instead of sending the change twice.
 
