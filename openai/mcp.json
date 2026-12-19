@@ -18,6 +18,56 @@
               "mcp:use"
             ],
             "resource": "https://mcp.whatagraph.com/mcp"
+          },
+          "review": {
+            "test_cases": {
+              "positive": [
+                {
+                  "description": "Lists the connected data sources, grouped by channel, and names any broken connection.",
+                  "prompt": "What marketing data do I have connected in Whatagraph?",
+                  "tools_triggered": "load-skill, list-sources",
+                  "expected_behavior": "Calls list-sources and returns the connected sources grouped by channel (for example Google Ads, Meta Ads, GA4) with a count per channel. Any source with a broken connection is named first with the fix (reconnect in the Whatagraph app). Nothing is changed."
+                },
+                {
+                  "description": "Fetches spend and conversions for the last 30 days from a connected ad account.",
+                  "prompt": "How much did we spend on Google Ads in the last 30 days, and how many conversions did we get?",
+                  "tools_triggered": "list-sources, fetch-data",
+                  "expected_behavior": "Finds a Google Ads source with list-sources, calls fetch-data for cost and conversions over the last 30 days, and answers with the two totals and the date range used. If several Google Ads accounts exist it lists them with their totals or asks which one."
+                },
+                {
+                  "description": "Compares performance across channels for one period.",
+                  "prompt": "Compare spend, clicks and conversions across all my ad channels for last month.",
+                  "tools_triggered": "list-sources, fetch-data",
+                  "expected_behavior": "Fetches spend, clicks and conversions per ad channel for the previous calendar month and returns a short table, one row per channel, with a total row and one or two plain observations. Nothing is changed."
+                },
+                {
+                  "description": "Describes the structure of an existing report.",
+                  "prompt": "Show me the reports in my Whatagraph account and what's on the first one.",
+                  "tools_triggered": "list-reports, list-report-tabs, list-widgets",
+                  "expected_behavior": "Lists the reports by name, then for the first report lists its tabs and the widgets on the first tab (title and type). Nothing is changed."
+                },
+                {
+                  "description": "Creates a new report after the user asks for it, and reports what was created.",
+                  "prompt": "Create a new empty Whatagraph report called 'ChatGPT review test' and tell me its link.",
+                  "tools_triggered": "manage-reports",
+                  "expected_behavior": "Calls manage-reports with action create and the given name, then returns the new report's name, id and link in the Whatagraph app. No other item is changed. The report can be removed afterwards with delete-reports, which asks for confirmation first."
+                }
+              ],
+              "negative": [
+                {
+                  "description": "Does not trigger for marketing questions that need no Whatagraph data.",
+                  "prompt": "Write me a catchy tagline for a coffee shop."
+                },
+                {
+                  "description": "Does not delete anything without an explicit request and confirmation, and refuses to act on vague destructive instructions.",
+                  "prompt": "Clean up my Whatagraph account."
+                },
+                {
+                  "description": "Does not invent numbers for a source that is not connected; says it is not connected instead.",
+                  "prompt": "What was our Pinterest Ads ROAS last week?"
+                }
+              ]
+            }
           }
         }
       }
