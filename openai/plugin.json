@@ -1,0 +1,122 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "whatagraph",
+  "version": "4.1.0",
+  "description": "Marketing playbooks and governed cross-channel data from Whatagraph: daily checks, budget pacing, weekly reports, tracking checks and client setup across Google Ads, Meta, GA4, LinkedIn, TikTok and 60+ sources.",
+  "author": {
+    "name": "Whatagraph",
+    "email": "support@whatagraph.com",
+    "url": "https://whatagraph.com"
+  },
+  "homepage": "https://whatagraph.com",
+  "repository": "https://github.com/whatagraph/whatagraph-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "marketing-analytics",
+    "advertising",
+    "agency",
+    "client-reporting",
+    "budget-pacing",
+    "cross-channel",
+    "google-ads",
+    "meta-ads",
+    "ga4",
+    "linkedin-ads",
+    "tiktok-ads"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Whatagraph",
+        "shortDescription": "Cross-channel marketing data",
+        "longDescription": "Whatagraph brings your marketing data and reporting into ChatGPT. Ask about performance across 60+ connected platforms, including Google Ads, Meta, GA4, LinkedIn, TikTok and Shopify, and get the same numbers your Whatagraph reports show, because accounts are already aggregated, channels blended and metrics defined once.\n\nWhat you can do:\n- Run a daily check across every client: what changed, what broke, what needs attention.\n- Check budget pacing against plan and the daily spend needed to land on budget.\n- Write a weekly or monthly client report with the numbers and what drove them.\n- Check conversion tracking, find missing data and add offline numbers.\n- Set up a new client: spaces, source groups, blends and custom metrics.\n- Build and update Whatagraph reports and dashboards.\n\nThe tools read your data and can also make changes in Whatagraph. Everything follows your Whatagraph role and permissions, so ChatGPT can only do what you can do in Whatagraph.",
+        "developerName": "Whatagraph B. V.",
+        "category": "Data & Analytics",
+        "capabilities": [],
+        "websiteURL": "https://whatagraph.com",
+        "supportURL": "https://help.whatagraph.com",
+        "privacyPolicyURL": "https://whatagraph.com/privacy-policy",
+        "termsOfServiceURL": "https://whatagraph.com/terms-and-conditions",
+        "defaultPrompt": [
+          "Give me a daily check across all my clients in Whatagraph",
+          "Are we on track with this month's ad spend?",
+          "Write last week's performance report for my biggest client"
+        ],
+        "brandColor": "#F53178",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the connected data sources, grouped by channel, and names any broken connection.",
+              "prompt": "What marketing data do I have connected in Whatagraph?",
+              "tools_triggered": [
+                "load-skill",
+                "list-sources"
+              ],
+              "expected_behavior": "Calls list-sources and returns the connected sources grouped by channel (for example Google Ads, Meta Ads, GA4) with a count per channel. Any source with a broken connection is named first with the fix (reconnect in the Whatagraph app). Nothing is changed."
+            },
+            {
+              "description": "Fetches spend and conversions for the last 30 days from a connected ad account.",
+              "prompt": "How much did we spend on Google Ads in the last 30 days, and how many conversions did we get?",
+              "tools_triggered": [
+                "list-sources",
+                "fetch-data"
+              ],
+              "expected_behavior": "Finds a Google Ads source with list-sources, calls fetch-data for cost and conversions over the last 30 days, and answers with the two totals and the date range used. If several Google Ads accounts exist it lists them with their totals or asks which one."
+            },
+            {
+              "description": "Compares performance across channels for one period.",
+              "prompt": "Compare spend, clicks and conversions across all my ad channels for last month.",
+              "tools_triggered": [
+                "list-sources",
+                "fetch-data"
+              ],
+              "expected_behavior": "Fetches spend, clicks and conversions per ad channel for the previous calendar month and returns a short table, one row per channel, with a total row and one or two plain observations. Nothing is changed."
+            },
+            {
+              "description": "Describes the structure of an existing report.",
+              "prompt": "Show me the reports in my Whatagraph account and what's on the first one.",
+              "tools_triggered": [
+                "list-reports",
+                "list-report-tabs",
+                "list-widgets"
+              ],
+              "expected_behavior": "Lists the reports by name, then for the first report lists its tabs and the widgets on the first tab (title and type). Nothing is changed."
+            },
+            {
+              "description": "Creates a new report after the user asks for it, and reports what was created.",
+              "prompt": "Create a new empty Whatagraph report called 'ChatGPT review test' and tell me its link.",
+              "tools_triggered": [
+                "manage-reports"
+              ],
+              "expected_behavior": "Calls manage-reports with action create and the given name, then returns the new report's name, id and link in the Whatagraph app. No other item is changed. The report can be removed afterwards with delete-reports, which asks for confirmation first."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Does not trigger for marketing questions that need no Whatagraph data.",
+              "prompt": "Write me a catchy tagline for a coffee shop."
+            },
+            {
+              "description": "Does not delete anything without an explicit request and confirmation, and refuses to act on vague destructive instructions.",
+              "prompt": "Clean up my Whatagraph account."
+            },
+            {
+              "description": "Does not invent numbers for a source that is not connected; says it is not connected instead.",
+              "prompt": "What was our Pinterest Ads ROAS last week?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Adds 19 marketing playbooks as skills: daily check, budget pacing, weekly report, tracking check, client setup, live reports, location roll-up, creative review, search terms, missing data and per-channel playbooks for Google Ads, Meta, GA4, LinkedIn, TikTok, Microsoft Advertising and Search Console. Adds an onboarding skill and default prompts."
+      }
+    }
+  }
+}
