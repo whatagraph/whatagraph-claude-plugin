@@ -28,7 +28,7 @@ Check first that it isn't already connected under another name (load `whatagraph
 | Lives in a Google Sheet, or changes monthly | Connect the sheet as a source | `whatagraph-integrations-admin` |
 | A one-off export (CSV or Excel) | Upload it as a file source | `whatagraph-sources-and-data` |
 | Another system can send rows on a schedule | Push rows to a Custom API source | `whatagraph-custom-api` |
-| A tool with an API, data that updates daily, no native connector | Build a connection from the tool's API docs (Smart Source, early access) | `whatagraph-dynamic-integrations` |
+| A tool with an API, data that updates daily, no native connector | Build a connection from the tool's API docs (Smart Source, early access). Not available in ChatGPT: there, use a sheet or a Custom API source instead | `whatagraph-dynamic-integrations` |
 
 Say why you picked it. A sheet someone has to update by hand goes stale; a connection doesn't, but takes longer to set up.
 
