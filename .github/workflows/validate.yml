@@ -22,3 +22,5 @@ jobs:
       - name: No customer names in skills
         run: |
           if grep -rniE 'whatagraph b\.v\.|baltic servers|nomad pack|62above' plugins/whatagraph-marketing/skills plugins/whatagraph-marketing/agents; then exit 1; fi
+      - name: Gemini extension builds without Claude or ChatGPT wording
+        run: python3 scripts/build-gemini-extension.py
