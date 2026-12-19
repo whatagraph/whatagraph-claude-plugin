@@ -26,3 +26,5 @@ jobs:
         run: python3 scripts/build-gemini-extension.py
       - name: Build the Agent Plugins package
         run: python3 scripts/build-agent-plugin.py
+      - name: Build the Microsoft 365 Copilot agent
+        run: pip install jsonschema && python3 scripts/build-microsoft-agent.py
