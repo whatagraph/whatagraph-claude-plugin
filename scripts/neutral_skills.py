@@ -32,6 +32,14 @@ REWRITES = [
 ]
 
 
+# Claude's $ARGUMENTS placeholder, which other assistants leave as literal text. Every playbook that
+# takes arguments opens with "for: $ARGUMENTS (default: ...)".
+ARGUMENTS = re.compile(r"for: \$ARGUMENTS \(default: ")
+ARGUMENTS_TEXT = "for the client or scope the user names (default: "
+# Claude's argument-hint front matter field, which is not an Agent Skills field.
+ARGUMENT_HINT = re.compile(r"\A(---\n(?:.*\n)*?)argument-hint:[^\n]*\n")
+
+
 def rewrite(text: str, path: str, old, new: str) -> str:
 	if isinstance(old, re.Pattern):
 		result, count = old.subn(new, text)
@@ -48,6 +56,14 @@ def neutralize(out: Path) -> None:
 	for path, old, new in REWRITES:
 		file = out / path
 		file.write_text(rewrite(file.read_text(), path, old, new))
+
+	for file in sorted(out.glob("skills/*/SKILL.md")):
+		text = ARGUMENT_HINT.sub(r"\1", file.read_text(), count=1)
+		file.write_text(ARGUMENTS.sub(ARGUMENTS_TEXT, text))
+
+	placeholders = [str(file.relative_to(out)) for file in sorted(out.rglob("*.md")) if "$ARGUMENTS" in file.read_text()]
+	if placeholders:
+		sys.exit("$ARGUMENTS is left in a form scripts/neutral_skills.py does not rewrite:\n  " + "\n  ".join(placeholders))
 
 	leftovers = [
 		f"{file.relative_to(out)}:{number}"
