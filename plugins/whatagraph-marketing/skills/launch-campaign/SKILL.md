@@ -21,7 +21,7 @@ Get these from the user or their notes, and ask once for anything missing:
 
 ## 2. Check before building
 
-- `list-ad-campaigns` with `action=check_access`, then `action=list_actions` for what this channel can create and its inputs. Some channels allow only a few creations per account per day; plan within that.
+- `list-ad-campaigns` with `action=check_access`, then `action=list_actions` for what this channel can create (`operation=create` at each `level`) and the fields each takes. Some channels allow only a few creations per account per day; plan within that.
 - Draft the copy yourself in the same reply as any questions, unless the user supplied it. Don't ask permission to draft and don't wait for the other answers first: open questions about reuse, budget or declarations never hold the draft back. For Google search that is 10 to 15 headlines of at most 30 characters, 4 descriptions of at most 90, two display paths of at most 15, and a starting keyword list, each with its character count. Write in the languages the location needs, or the brief's language if you can't tell, and say which you assumed.
 - For search campaigns, check the keywords against the account's existing negatives and other campaigns so the new campaign doesn't block or compete with them.
 - Look for an existing campaign, paused or enabled, on the same theme or keywords. Reusing or re-enabling it is often better than building a duplicate; offer that choice.
@@ -32,7 +32,7 @@ If ad changes aren't enabled for the team, say that campaign management is in ea
 
 ## 3. Build, top down
 
-Use `manage-ad-campaigns`: preview, then apply, for each object in order. Pass each new object's id to the next step: campaign, then ad groups or ad sets, then ads, then keywords. Every apply from Claude or ChatGPT returns an approval link for a team admin or manager, so group the build into as few approvals as the tools allow and tell the user what each link approves.
+Use `manage-ad-campaigns`: preview, then apply, for each object in order, each with `operation=create` and its `level`: `campaign`, then `ad_group` (an ad set on Meta, an ad squad on Snapchat; on LinkedIn a `campaign_group` comes first), then `ad`, then `operation=add level=keyword`. Pass each new object's id to the next step as `campaign_id` or `ad_group_id`. Where a channel makes several kinds of ad, `ad_format` picks one: `image`, `video`, `carousel` or `existing_creative`. Every apply from Claude or ChatGPT returns an approval link for a team admin or manager, so group the build into as few approvals as the tools allow and tell the user what each link approves.
 
 ## 4. Pre-launch checklist
 
