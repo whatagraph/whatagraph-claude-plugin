@@ -1,0 +1,12 @@
+{
+  "name": "whatagraph",
+  "version": "0.1.0",
+  "description": "Marketing playbooks on your Whatagraph data: daily checks, budget pacing, weekly reports, tracking checks, a sweep across every client, live shareable reports, scheduled checks and approved campaign edits for Google Ads, Meta, GA4, LinkedIn, TikTok and 60+ sources.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "whatagraph": {
+      "httpUrl": "https://mcp.whatagraph.com/mcp",
+      "timeout": 120000
+    }
+  }
+}
