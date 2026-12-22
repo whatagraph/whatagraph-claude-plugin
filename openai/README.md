@@ -19,7 +19,8 @@ The ZIP lands in `dist/` (not committed). Upload it at platform.openai.com/plugi
 
 ## Before uploading
 
-- Skills that use tools OpenAI has not published yet are left out: `edit-campaigns` and `launch-campaign` (ad campaign tools) and `schedule-in-whatagraph` (agent schedule tools). Remove a name from `EXCLUDED` once its tools are live on the ChatGPT listing.
+- `schedule-in-whatagraph` is left out, because the ChatGPT listing does not have the agent schedule tools it uses. Remove it from `EXCLUDED` once it does.
+- Listing text must not advertise a free trial or pricing (OpenAI plugin guidelines, 1.3).
 - Add `demo_recording_url` under `extensions.com.openai.review` once the walkthrough video exists. OpenAI requires it for MCP review. Leaving the field out keeps any value already saved in the portal.
 - Enter the reviewer test account in the portal under Metadata & Skills, Review information. Credentials never go in the ZIP.
 - Uploading starts a new review. The published version stays as it is until the new version is approved and published.

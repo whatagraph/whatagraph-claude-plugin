@@ -8,7 +8,7 @@ set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SKILLS="$ROOT/plugins/whatagraph-marketing/skills"
-EXCLUDED="edit-campaigns launch-campaign schedule-in-whatagraph"
+EXCLUDED="schedule-in-whatagraph"
 VERSION=$(python3 -c "import json;print(json.load(open('$ROOT/openai/plugin.json'))['version'])")
 OUT="$ROOT/dist/whatagraph-openai-$VERSION.zip"
 WORK=$(mktemp -d)
@@ -22,6 +22,12 @@ for dir in "$SKILLS"/*/; do
 	name=$(basename "$dir")
 	case " $EXCLUDED " in *" $name "*) continue ;; esac
 	cp -R "$dir" "$WORK/whatagraph/skills/$name"
+done
+
+# The ad playbooks say what happens "from Claude or ChatGPT". In this package it is always ChatGPT.
+for name in edit-campaigns launch-campaign; do
+	file="$WORK/whatagraph/skills/$name/SKILL.md"
+	sed 's/rom Claude or ChatGPT/rom ChatGPT/' "$file" > "$WORK/skill" && mv "$WORK/skill" "$file"
 done
 
 # The skills name the assistant as Claude in a few places; ChatGPT users should not read that.
