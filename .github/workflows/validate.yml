@@ -24,6 +24,8 @@ jobs:
           if grep -rniE 'whatagraph b\.v\.|baltic servers|nomad pack|62above' plugins/whatagraph-marketing/skills plugins/whatagraph-marketing/agents; then exit 1; fi
       - name: Gemini extension builds without Claude or ChatGPT wording
         run: python3 scripts/build-gemini-extension.py
+      - name: Build the ChatGPT package
+        run: ./scripts/build-openai-package.sh
       - name: Build the Agent Plugins package
         run: python3 scripts/build-agent-plugin.py
       - name: Build the Microsoft 365 Copilot agent

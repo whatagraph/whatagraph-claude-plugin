@@ -14,6 +14,16 @@ OUT="$ROOT/dist/whatagraph-openai-$VERSION.zip"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
+# OpenAI's upload refuses more than 25 keywords, and its review asks for exactly 5 positive and 3 negative test cases.
+python3 - "$ROOT/openai/plugin.json" <<'CHECK'
+import json, sys
+plugin = json.load(open(sys.argv[1]))
+cases = plugin["extensions"]["com.openai"]["review"]["test_cases"]
+counts = {"keywords": len(plugin["keywords"]), "positive": len(cases["positive"]), "negative": len(cases["negative"])}
+if counts["keywords"] > 25 or counts["positive"] != 5 or counts["negative"] != 3:
+	sys.exit(f"openai/plugin.json does not fit OpenAI's limits: {counts}")
+CHECK
+
 mkdir -p "$WORK/whatagraph/skills" "$ROOT/dist"
 cp "$ROOT/openai/plugin.json" "$ROOT/openai/mcp.json" "$WORK/whatagraph/"
 cp -R "$ROOT/openai/assets" "$WORK/whatagraph/assets"
