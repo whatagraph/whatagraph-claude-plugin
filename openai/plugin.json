@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "app-6a0db03032d081918aa53b131d9ee9ff",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "Marketing playbooks and governed cross-channel data from Whatagraph: daily checks, budget pacing, weekly reports, tracking checks and client setup across Google Ads, Meta, GA4, LinkedIn, TikTok and 60+ sources.",
   "author": {
     "name": "Whatagraph",
@@ -12,36 +12,76 @@
   "repository": "https://github.com/whatagraph/whatagraph-claude-plugin",
   "license": "MIT",
   "keywords": [
-    "marketing",
-    "marketing-analytics",
-    "advertising",
-    "agency",
-    "client-reporting",
-    "budget-pacing",
-    "cross-channel",
+    "ad-management",
+    "campaign-management",
+    "manage-ads",
+    "ppc",
+    "paid-media",
     "google-ads",
     "meta-ads",
-    "ga4",
+    "facebook-ads",
+    "instagram-ads",
+    "microsoft-ads",
+    "bing-ads",
     "linkedin-ads",
-    "tiktok-ads"
+    "tiktok-ads",
+    "amazon-ads",
+    "snapchat-ads",
+    "reddit-ads",
+    "advertising",
+    "marketing",
+    "marketing-analytics",
+    "marketing-reports",
+    "marketing-data",
+    "cross-channel",
+    "cross-channel-marketing",
+    "client-reporting",
+    "agency",
+    "budget-pacing",
+    "wasted-ad-spend",
+    "roas",
+    "ga4",
+    "google-analytics",
+    "search-console"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Whatagraph",
-        "shortDescription": "Cross-channel marketing data",
-        "longDescription": "Whatagraph brings your marketing data and reporting into ChatGPT. Ask about performance across 60+ connected platforms, including Google Ads, Meta, GA4, LinkedIn, TikTok and Shopify, and get the same numbers your Whatagraph reports show, because accounts are already aggregated, channels blended and metrics defined once.\n\nWhat you can do:\n- Run a daily check across every client: what changed, what broke, what needs attention.\n- Check budget pacing against plan and the daily spend needed to land on budget.\n- Write a weekly or monthly client report with the numbers and what drove them.\n- Check conversion tracking, find missing data and add offline numbers.\n- Set up a new client: spaces, source groups, blends and custom metrics.\n- Build and update Whatagraph reports and dashboards.\n\nThe tools read your data and can also make changes in Whatagraph. Everything follows your Whatagraph role and permissions, so ChatGPT can only do what you can do in Whatagraph.",
+        "shortDescription": "Analyze and manage your ads",
+        "longDescription": "Whatagraph connects ChatGPT to your marketing data and ad accounts, so you can see what changed, understand why, and act on it in the same chat. Analyze performance across 60+ platforms, then create, edit, pause and budget campaigns on Google Ads, Meta Ads (Facebook and Instagram ads), Microsoft Advertising (Bing Ads), Amazon Ads, LinkedIn Ads, TikTok Ads, Snapchat Ads, Reddit Ads and OpenAI Ads (ChatGPT ads). Every ad change needs approval before it goes live.\n\nBuilt for marketing agencies, ecommerce brands and multi-location teams.\n\nUnderstand performance:\n- Find what changed: compare periods and see which channels, campaigns, clients or locations moved the numbers.\n- Find wasted spend: spot campaigns, ad groups and ads that spend without converting.\n- Check budget pacing: compare spend with plan and get the daily spend needed to land on budget.\n- Compare channels: ad spend, clicks, conversions, CPA and ROAS side by side.\n- Review creatives: look at ad images next to their results.\n- Check your data: find tracking gaps, missing data and numbers that don't match.\n\nAct on what you find:\n- Google Ads: create search campaigns, ad groups and responsive search ads. Edit ad copy, add keywords and negative keywords, and change budgets, bids, target CPA and target ROAS.\n- Meta Ads: create campaigns, ad sets, and image, video or carousel ads. Edit ad text, links and images, and set audiences, interests and placements.\n- Microsoft Advertising: create search campaigns and ads, add keywords and negative keywords, and change budgets and bids.\n- Amazon Ads: create Sponsored Products campaigns and product ads, add keywords, and set daily budgets.\n- TikTok Ads and Snapchat Ads: create campaigns, ad groups or ad squads, and image or video ads.\n- LinkedIn Ads: create campaign groups, campaigns and image ads.\n- Reddit Ads: create campaigns and ad groups, and turn existing posts into ads.\n- OpenAI Ads: create campaigns, ad groups and ads.\n\nExample requests:\n- \"Why did our cost per conversion go up last week?\"\n- \"Which campaigns are wasting spend? Prepare budget cuts for approval.\"\n- \"Pause Meta ads that spent money but got no conversions in the last 14 days.\"\n- \"Where should I move budget between Google Ads, Meta and TikTok this month?\"\n- \"Which clients need attention today, and what should we fix first?\"\n\nYou approve every ad change:\n- You see the current and new values first. A Whatagraph admin or manager then approves the change.\n- New campaigns, ad groups and ads start paused or as drafts, so they don't spend until enabled.\n- A budget or bid can't more than double within 24 hours.\n- Changes are logged with who made them, and most can be undone.\n\nData you can analyze:\n- Paid media from the ad platforms above, plus Pinterest Ads, Display & Video 360, The Trade Desk and more.\n- Web analytics: Google Analytics 4 (GA4) sessions, users, conversions and revenue.\n- SEO: Google Search Console clicks, impressions, CTR and position, plus Semrush and Ahrefs.\n- Social media: Instagram, Facebook Pages, LinkedIn, TikTok and YouTube.\n- Ecommerce, email and CRM: Shopify, WooCommerce, Klaviyo, Mailchimp, HubSpot and Salesforce.\n\nMetrics are defined once in Whatagraph, so every answer uses the same definitions. You can also turn your findings into a dashboard or client report.\n\nRequires a Whatagraph account.\n\nAvailable actions depend on the ad platform, your plan, your role and your ad account permissions.\n\nWhatagraph is an independent product and isn't affiliated with or endorsed by the platforms it connects to.",
         "developerName": "Whatagraph B. V.",
-        "category": "Data & Analytics",
-        "capabilities": [],
+        "category": "Business & Operations",
+        "capabilities": [
+          "Analyze Google Ads cost, conversions, CPA and ROAS, create search campaigns and change budgets, bids and keywords",
+          "Analyze Meta Ads (Facebook Ads, Instagram Ads) spend, CPA and ROAS, and create, edit or pause campaigns and ads",
+          "Analyze Microsoft Advertising (Bing Ads) performance, and manage search campaigns, keywords, budgets and bids",
+          "Analyze LinkedIn Ads spend, leads and cost per lead, and create or pause campaigns and change budgets",
+          "Analyze TikTok Ads spend, clicks and conversions, and create or pause campaigns, video ads and image ads",
+          "Analyze Amazon Ads spend, clicks and sales, and create or pause Sponsored Products campaigns and set budgets",
+          "Analyze Snapchat Ads and Reddit Ads performance, and create or pause campaigns and change budgets",
+          "Analyze OpenAI Ads (ChatGPT ads) performance, and create, edit or pause campaigns and ads",
+          "Find wasted ad spend and add negative keywords in Google Ads and Microsoft Advertising",
+          "Budget pacing: compare PPC ad spend with plan by client, channel and campaign",
+          "Cross-channel marketing analysis: compare ad spend, conversions, CPA and ROAS across paid media",
+          "Ad creative analysis: review ad images alongside CTR, CPA and ROAS",
+          "Analyze Google Analytics 4 (GA4) sessions, users, engagement, conversions and revenue by channel",
+          "Analyze Google Search Console SEO clicks, impressions, CTR and average position by query and page",
+          "Analyze SEO keyword rankings, backlinks and organic traffic with Semrush and Ahrefs",
+          "Analyze Google Business Profile Search and Maps views, calls, direction requests and reviews for local SEO",
+          "Analyze Instagram, Facebook Pages, LinkedIn, TikTok and YouTube organic social media performance",
+          "Analyze Shopify, WooCommerce and BigCommerce ecommerce sales and orders alongside ad spend",
+          "Analyze Klaviyo, Mailchimp and ActiveCampaign email marketing performance",
+          "Analyze HubSpot, Salesforce and GoHighLevel CRM data alongside marketing performance"
+        ],
         "websiteURL": "https://whatagraph.com",
         "supportURL": "https://help.whatagraph.com",
         "privacyPolicyURL": "https://whatagraph.com/privacy-policy",
         "termsOfServiceURL": "https://whatagraph.com/terms-and-conditions",
         "defaultPrompt": [
-          "Give me a daily check across all my clients in Whatagraph",
-          "Are we on track with this month's ad spend?",
-          "Write last week's performance report for my biggest client"
+          "What changed in my ad performance last week, and what should I fix first?",
+          "Find campaigns wasting spend and prepare budget changes for my approval",
+          "Compare Google Ads and Meta Ads CPA and ROAS, and suggest where to move budget"
         ],
         "brandColor": "#F53178",
         "composerIcon": "./assets/composer-icon.png",
@@ -49,7 +89,7 @@
       },
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "publication": {
-        "release_notes": "Adds 19 marketing playbooks as skills: daily check, budget pacing, weekly report, tracking check, client setup, live reports, location roll-up, creative review, search terms, missing data and per-channel playbooks for Google Ads, Meta, GA4, LinkedIn, TikTok, Microsoft Advertising and Search Console. Adds an onboarding skill and default prompts."
+        "release_notes": "Adds two playbooks for ad management: launching a campaign from a brief, and editing campaigns, budgets, bids and keywords. Every ad change needs approval by a team admin or manager. Updates the listing text, category, capabilities and default prompts."
       },
       "review": {
         "test_cases": {
@@ -73,10 +113,10 @@
               "expected_behavior": "Fetches spend, clicks and conversions per ad channel for the previous calendar month and returns a short table, one row per channel, with a total row and one or two plain observations. Nothing is changed."
             },
             {
-              "description": "Describes the structure of an existing report.",
-              "prompt": "Show me the reports in my Whatagraph account and what's on the first one.",
-              "tools_triggered": "list-reports, list-report-tabs, list-widgets",
-              "expected_behavior": "Lists the reports by name, then for the first report lists its tabs and the widgets on the first tab (title and type). Nothing is changed."
+              "description": "Prepares an ad change and asks for approval before anything reaches the ad account.",
+              "prompt": "Pause one of my Google Ads campaigns.",
+              "tools_triggered": "list-sources, list-integrations, list-ad-campaigns, manage-ad-campaigns",
+              "expected_behavior": "The review workspace has no ad account, so ChatGPT says that Google Ads is not connected and gives a link to connect it. Nothing is changed. To test the change itself, connect your own Google Ads account through that link. ChatGPT then lists its campaigns, asks which one to pause, shows the current and the new status, and gives an approval link. The campaign stays as it is until a Whatagraph admin or manager approves on that page. The test user is an admin, so you can approve or reject it."
             },
             {
               "description": "Creates a new report after the user asks for it, and reports what was created.",
