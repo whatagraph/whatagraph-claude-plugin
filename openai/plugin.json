@@ -113,10 +113,10 @@
               "expected_behavior": "Fetches spend, clicks and conversions per ad channel for the previous calendar month and returns a short table, one row per channel, with a total row and one or two plain observations. Nothing is changed."
             },
             {
-              "description": "Describes the structure of an existing report.",
-              "prompt": "Show me the reports in my Whatagraph account and what's on the first one.",
-              "tools_triggered": "list-reports, list-report-tabs, list-widgets",
-              "expected_behavior": "Lists the reports by name, then for the first report lists its tabs and the widgets on the first tab (title and type). Nothing is changed."
+              "description": "Prepares an ad change and asks for approval before anything reaches the ad account.",
+              "prompt": "Pause one of my Google Ads campaigns.",
+              "tools_triggered": "list-sources, list-integrations, list-ad-campaigns, manage-ad-campaigns",
+              "expected_behavior": "The review workspace has no ad account, so ChatGPT says that Google Ads is not connected and gives a link to connect it. Nothing is changed. To test the change itself, connect your own Google Ads account through that link. ChatGPT then lists its campaigns, asks which one to pause, shows the current and the new status, and gives an approval link. The campaign stays as it is until a Whatagraph admin or manager approves on that page. The test user is an admin, so you can approve or reject it."
             },
             {
               "description": "Creates a new report after the user asks for it, and reports what was created.",
